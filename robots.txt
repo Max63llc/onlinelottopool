@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /create-pool/
+Disallow: /join.html
+
+Sitemap: https://www.onlinelottopool.com/sitemap.xml
