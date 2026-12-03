@@ -1,8 +1,11 @@
+
 {
   "name": "onlinelottopool",
   "compatibility_date": "2026-12-03",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash"
   },
   "workers_dev": true,
