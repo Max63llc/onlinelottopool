@@ -1,546 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Lotto Pool</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Lottery Pool Organizer & Printable Sign-Up Sheets | Online Lotto Pool</title><meta name="description" content="Create a free lottery pool sign-up sheet for coworkers, friends or family. Track participant payments, print pool agreements, and view Powerball and Mega Millions jackpot information. No account required."><style>
+*{box-sizing:border-box}body{margin:0;background:#080e1c;color:#edf3fc;font:16px system-ui,sans-serif}header{border-bottom:1px solid #263449;padding:20px}nav,main{max-width:1000px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}a{color:#71e4bb}nav a{text-decoration:none}nav strong{font-size:23px}main{padding:24px 18px 60px}.hero{text-align:center;padding:35px 0}h1{font-size:clamp(30px,5vw,48px);margin:12px 0}h1 span{color:#34d399}p{line-height:1.6;color:#aebbd0}.games,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel,.game{background:#121d30;border:1px solid #2b394e;border-radius:14px;padding:24px}.game{text-align:center}.game strong{display:block;font-size:22px;color:#34d399;margin:10px}label{display:block;font-weight:600;margin-bottom:6px}input,select,textarea{width:100%;padding:12px;border:1px solid #3b4b63;border-radius:7px;background:#0a1322;color:white;font:inherit;color-scheme:dark}textarea{resize:vertical;min-height:85px}.name input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#34d399}.name .paid-label{display:flex;align-items:center;gap:4px;margin:0;font-size:13px;font-weight:400}.name input[type=text]{min-width:0}.square.checked{font-size:13px;line-height:13px;text-align:center;font-weight:bold}.pool-notes{white-space:pre-wrap;overflow-wrap:anywhere}button{cursor:pointer;border:0;border-radius:8px;padding:13px 20px;font:600 16px system-ui;background:#34d399;color:#05251b}button.secondary{background:#25344b;color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.name{display:flex;align-items:center;gap:10px}.name span{min-width:25px;color:#aebbd0}.muted{font-size:14px;color:#aebbd0}.paper{background:white;color:#111;padding:35px;margin-top:24px;border-radius:5px}.paper p{color:#111;font-size:13px}.paper h2{text-align:center;font-size:23px}.paper table{width:100%;border-collapse:collapse}.paper th,.paper td{border:1px solid #777;padding:8px;text-align:left;overflow-wrap:anywhere}.paper table{table-layout:fixed}.paper td:nth-child(3n),.paper th:nth-child(3n){text-align:center;width:9%}.paper td:nth-child(3n+1),.paper th:nth-child(3n+1){width:6%;text-align:center}.paper td:nth-child(3){border-right:2px solid #555}.paper td{height:32px}.paper td.empty{background:#eee}.square{display:inline-block;width:15px;height:15px;border:1px solid black}.paper footer{text-align:center;font-size:11px;margin-top:20px}.paper .details{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}.paper .details div{overflow-wrap:anywhere}footer.site{text-align:center;color:#aebbd0;padding:20px} [hidden]{display:none!important}@media(max-width:600px){.fields,.names,.games{grid-template-columns:1fr}.panel,.paper{padding:16px}}@media print{@page{size:letter;margin:0.55in}body{background:white;color:black}header,.hero,.games,.panel,.actions,.site,.no-print{display:none!important}main{max-width:none;padding:0}.paper{margin:0;padding:0;border:0}.paper tr{break-inside:avoid}.paper thead{display:table-header-group}.paper h2{margin-top:0}.paper footer{color:black}}
 
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+.paper{background:transparent;padding:0;overflow-x:auto}.sheet{background:white;color:#111;width:7.4in;height:9.75in;padding:0.18in;display:flex;flex-direction:column;margin:0 auto 20px;overflow-wrap:anywhere}.sheet h2{margin:0 0 14px}.sheet .details{gap:6px}.sheet p{margin:8px 0}.sheet footer{margin-top:auto;padding-top:8px;border-top:1px solid #888;text-align:center;font-size:11px}.sheet footer .footer-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.sheet .continued{font-size:15px}.sheet table{flex:none}.sheet td{height:32px}.sheet .summary{font-size:12px}.print-hint{font-size:13px;color:#aebbd0;margin:8px 0}.measure-sheet{position:absolute;left:-20000px;top:0;visibility:hidden}.sheet .content{flex:none}.sheet footer{flex:none}.sheet .footer-id{font-weight:bold}
+@media print{.paper{overflow:visible;background:white}.sheet{width:7.4in;height:9.75in;margin:0;break-after:page;break-inside:avoid;padding:0.18in}.sheet:last-child{break-after:auto}.print-hint{display:none!important}.sheet footer{margin-top:auto}.sheet table{break-inside:avoid}}
 
-  <style>
-    body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: #020617; /* slate-950 */
-    }
-    .bg-dark-navy { background-color: #020617; }
-    .bg-card { background-color: #020617; }
-    .bg-panel { background-color: #020617; }
-    .text-secondary { color: #9CA3AF; }
-    .text-emerald-accent { color: #10B981; }
-    .btn-gradient {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-    }
-    .btn-gradient:hover {
-      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
-    }
-    .card-shadow {
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
+header.site-header{display:block;padding:20px 18px;border-bottom:1px solid #29354a}.site-header .site-nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.site-header .site-brand{font-size:23px;font-weight:750;color:#edf3fc;text-decoration:none}.site-brand span{color:#34d399}.site-links{display:flex;gap:18px;flex-wrap:wrap}.site-header .site-links a{color:#edf3fc;text-decoration:none;font-size:14px}.site-header .site-links a[aria-current="page"]{color:#34d399;font-weight:700}.site-header a:focus-visible{outline:2px solid #34d399;outline-offset:4px}@media print{header.site-header{display:none!important}}
 
-  </style>
+.game [data-jackpot]{font-size:clamp(24px,4vw,36px);margin:8px 0}.game [data-cash],.game [data-draw]{font-size:14px;margin:5px 0}.lottery-last{border-top:1px solid #2b394e;margin:16px 0;padding-top:12px}.lottery-balls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}.lottery-ball{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;font-weight:700}.lottery-ball.special{background:#dc2626;color:#fff}#megamillions-card .lottery-ball.special{background:#facc15;color:#111}.game a{font-size:13px}
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script>
-  const supabase = supabase.createClient(
-    "https://hsjnojkxsyfswptavwnw.supabase.co",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhzam5vamt4c3lmc3dwdGF2d253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMxNDg3MzAsImV4cCI6MjA3ODcyNDczMH0.elA-ByoS351YgXCt7T2JlouUclmRSaJc2EkJo9F1_co"
-  );
-</script>
-
-
-
-</head>
-
-<body class="bg-dark-navy text-white min-h-screen">
-
-  <!-- HEADER -->
-  <header class="sticky top-0 z-20 border-b border-slate-800/80 bg-dark-navy/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2 text-xl md:text-2xl font-extrabold tracking-tight">
-        <span class="text-emerald-accent">
-          🎟️
-        </span>
-        <span>Online Lotto Pool</span>
-      </div>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm text-secondary">
-        <a href="#how-it-works" class="hover:text-white">How it works</a>
-      <a href="/join.html?pool=Warehouse%20Crew%20Powerball%2011%2F18">
-  <button class="btn-gradient text-white font-semibold py-3 rounded-xl hover:bg-emerald-600 transition duration-200 shadow-lg shadow-emerald-900/50 w-full">
-    Join Pool
-  </button>
-</a>
-
-        <a href="/blog/" class="text-sm text-gray-300 hover:text-white">Blog</a>
-
-      </nav>
-
-      <button class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm font-semibold hover:bg-slate-800">
-        Log In
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN -->
-  <main class="max-w-6xl mx-auto px-4 pb-20">
-
-    <!-- HERO -->
-    <section class="pt-10 md:pt-16 pb-12 text-center">
-      <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300/80 bg-emerald-900/20 border border-emerald-500/30 px-4 py-1 rounded-full mb-6">
-        Pool Organizer Platform • No payments handled
-      </p>
-
-      <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
-        Organize Your <span class="text-emerald-accent">Lottery Pool</span><br />
-        without the chaos.
-      </h1>
-
-      <p class="text-secondary max-w-2xl mx-auto mb-8 text-base md:text-lg">
-        Create private password-protected pools, track who’s in, mark coworkers as paid,
-        upload ticket photos, and keep everyone updated in one place.
-        You still collect money offline – we just keep it organized.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#create-pool" class="btn-gradient inline-flex items-center justify-center px-8 py-3 rounded-xl font-semibold shadow-lg shadow-emerald-900/60 border border-emerald-400/40 text-base md:text-lg">
-          Create a Pool
-        </a>
-        <a href="#pools" class="inline-flex items-center justify-center px-8 py-3 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-sm md:text-base text-secondary">
-          View Example Pool
-        </a>
-      </div>
-    </section>
-
-    <!-- 2-COLUMN MAIN AREA: CREATE POOL + JOIN POOL SIDE BY SIDE -->
-    <section class="grid md:grid-cols-2 gap-8 mb-16" id="create-pool">
-      <!-- LEFT: CREATE POOL FORM -->
-      <form
-        name="create-pool"
-        method="POST"
-        data-netlify="true"
-        action="/pool-created.html"
-        class="w-full bg-slate-900/80 border border-gray-700 p-6 md:p-8 rounded-3xl space-y-4"
-      >
-        <input type="hidden" name="form-name" value="create-pool" />
-
-        <h2 class="text-2xl font-bold mb-2 text-center">Create a Private Pool</h2>
-        <p class="text-sm text-gray-400 text-center mb-4">
-          Fill this out to create a private pool. Share the pool name & password with your coworkers.
-        </p>
-
-        <!-- Pool Group Name -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="pool-name">
-            Pool Name / Group
-          </label>
-          <input
-            id="pool-name"
-            name="pool-name"
-            type="text"
-            required
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-            placeholder="Warehouse Crew Powerball"
-          />
-        </div>
-
-        <!-- Pool Password -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="pool-password">
-            Pool Password
-          </label>
-          <input
-            id="pool-password"
-            name="pool-password"
-            type="text"
-            required
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-            placeholder="Something only your group knows"
-          />
-        </div>
-
-        <!-- Lotto Type -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="lotto-type">
-            Lottery Game
-          </label>
-          <select
-            id="lotto-type"
-            name="lotto-type"
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-          >
-            <option>Powerball</option>
-            <option>Mega Millions</option>
-            <option>Florida Lotto</option>
-            <option>Fantasy 5</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <!-- Buy Time -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="buy-time">
-            Ticket Purchase Deadline (date & time)
-          </label>
-          <input
-            id="buy-time"
-            name="buy-time"
-            type="datetime-local"
-            required
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-          />
-        </div>
-
-        <!-- Price per Share -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="price-per-share">
-            Price to Join This Pool (per person)
-          </label>
-          <input
-            id="price-per-share"
-            name="price-per-share"
-            type="number"
-            step="0.01"
-            min="0"
-            required
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-            placeholder="5.00"
-          />
-        </div>
-
-        <!-- Organizer Contact -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1" for="organizer-email">
-              Your Email
-            </label>
-            <input
-              id="organizer-email"
-              name="organizer-email"
-              type="email"
-              required
-              class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-              placeholder="you@work.com"
-            />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1" for="organizer-phone">
-              Your Phone (optional)
-            </label>
-            <input
-              id="organizer-phone"
-              name="organizer-phone"
-              type="tel"
-              class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-              placeholder="555-123-4567"
-            />
-          </div>
-        </div>
-
-        <!-- Disclaimer -->
-        <div>
-          <label class="block text-sm font-semibold mb-1" for="disclaimer">
-            Disclaimer (shown to your pool)
-          </label>
-          <textarea
-            id="disclaimer"
-            name="disclaimer"
-            rows="3"
-            class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm"
-            placeholder="All payments must be made before the deadline. If you are not marked as paid, you are NOT in the pool..."
-          ></textarea>
-        </div>
-
-        <!-- Submit -->
-        <button
-          type="submit"
-          class="w-full btn-gradient text-white font-bold px-6 py-3 rounded-xl shadow-2xl shadow-emerald-900/50 hover:shadow-emerald-700/70 transition duration-300 transform hover:scale-[1.02] active:scale-95 text-lg border border-emerald-400/30 mt-4"
-        >
-          Create Pool
-        </button>
-      </form>
-
-      <!-- RIGHT: JOIN POOL FORM -->
-      <div id="join-pool" class="w-full bg-slate-900/80 border border-gray-700 rounded-3xl p-6 md:p-8 space-y-4">
-        <h2 class="text-2xl font-bold mb-2 text-center">
-          Join a Pool
-        </h2>
-        <p class="text-gray-300 text-sm mb-4">
-          Enter the pool name or code you were given and your contact details so the organizer
-          can confirm payment and send ticket photos and deadline reminders.
-        </p>
-
-        <form
-          name="join-pool"
-          method="POST"
-          data-netlify="true"
-          action="/success.html"
-          class="space-y-4"
-        >
-          <input type="hidden" name="form-name" value="join-pool" />
-
-          <!-- Pool Name / Code -->
-          <div>
-            <label class="block text-sm font-medium text-gray-200 mb-1" for="join-pool-name">
-              Pool name or code
-            </label>
-            <input
-              id="join-pool-name"
-              name="pool-name"
-              type="text"
-              required
-              class="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="e.g. Warehouse Crew Powerball 11/20"
-            />
-          </div>
-
-          <!-- Your Name -->
-          <div>
-            <label class="block text-sm font-medium text-gray-200 mb-1" for="participant-name">
-              Your name
-            </label>
-            <input
-              id="participant-name"
-              name="participant-name"
-              type="text"
-              required
-              class="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="John Smith"
-            />
-          </div>
-
-          <!-- Email -->
-          <div>
-            <label class="block text-sm font-medium text-gray-200 mb-1" for="email">
-              Email (for ticket photos)
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              class="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <!-- Phone (optional) -->
-          <div>
-            <label class="block text-sm font-medium text-gray-200 mb-1" for="phone">
-              Phone (optional – for text alerts)
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              class="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="555-123-4567"
-            />
-          </div>
-
-          <!-- Notes to Organizer -->
-          <div>
-            <label class="block text-sm font-medium text-gray-200 mb-1" for="note">
-              Note to organizer (optional)
-            </label>
-            <textarea
-              id="note"
-              name="note"
-              rows="3"
-              class="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              placeholder="Example: I paid in cash to Mike at 2:15 PM."
-            ></textarea>
-          </div>
-
-          <!-- Disclaimer -->
-          <p class="text-xs text-gray-400">
-            By joining this pool, you agree to pay the organizer before the posted cutoff time.
-            The organizer is responsible for purchasing tickets and sharing photos with all participants.
-          </p>
-
-          <!-- Submit button -->
-          <button
-            type="submit"
-            class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl mt-2 text-sm tracking-wide"
-          >
-            Join this pool
-          </button>
-        </form>
-      </div>
-    </section>
-
-<!-- ============================= -->
-<!-- EXAMPLE POOL DASHBOARD (DEMO) -->
-<!-- ============================= -->
-<section id="example-pool" class="max-w-3xl mx-auto mt-16 mb-20">
-  <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 md:p-7 card-shadow">
-    
-    <!-- TOP HEADER (Pool Info) -->
-    <div class="flex items-start justify-between mb-3">
-      <div>
-        <h3 class="text-xl font-bold">Warehouse Crew Powerball</h3>
-        <p class="text-secondary text-xs mt-1 flex items-center gap-2">
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-300 border border-emerald-500/40 text-[10px]">
-            ACTIVE
-          </span>
-          Draw: Fri • 11:00 PM ET • Powerball
-        </p>
-      </div>
-      <div class="text-right text-xs text-secondary">
-        <div>Pool Code: <span class="font-mono text-white">WHSE-1123</span></div>
-        <div>Password Protected 🔒</div>
-      </div>
-    </div>
-
-    <!-- COUNTDOWN (front-end only demo) -->
-    <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-2xl px-4 py-3 mb-4">
-      <div class="text-xs text-secondary">
-        Time left to join
-      </div>
-      <div id="countdown-demo" class="font-mono text-lg font-semibold text-emerald-accent">
-        00:12:45
-      </div>
-    </div>
-
-    <!-- PARTICIPANTS TABLE -->
-    <div class="mb-4">
-      <div class="flex items-center justify-between mb-2 text-xs text-secondary">
-        <span>Participants</span>
-        <span>Buy-in: $5 • Max: 15</span>
-      </div>
-
-      <div class="bg-slate-950/70 border border-slate-800 rounded-2xl overflow-hidden text-xs">
-
-        <div class="grid grid-cols-4 gap-2 px-3 py-2 border-b border-slate-800 text-secondary">
-          <div>Name</div>
-          <div class="text-center">Status</div>
-          <div class="text-center">Paid</div>
-          <div class="text-right pr-1">Marked By</div>
-        </div>
-
-        <!-- DEMO ROWS -->
-        <div class="grid grid-cols-4 gap-2 px-3 py-2 border-b border-slate-900">
-          <div>John R.</div>
-          <div class="text-center text-emerald-400 font-semibold">In</div>
-          <div class="text-center">
-            <input type="checkbox" checked class="accent-emerald-500" />
-          </div>
-          <div class="text-right pr-1 text-secondary">You</div>
-        </div>
-
-        <div class="grid grid-cols-4 gap-2 px-3 py-2 border-b border-slate-900">
-          <div>Maria L.</div>
-          <div class="text-center text-emerald-400 font-semibold">In</div>
-          <div class="text-center">
-            <input type="checkbox" class="accent-emerald-500" />
-          </div>
-          <div class="text-right pr-1 text-secondary">—</div>
-        </div>
-
-        <div class="grid grid-cols-4 gap-2 px-3 py-2">
-          <div>Devon T.</div>
-          <div class="text-center text-yellow-300 font-semibold">Pending</div>
-          <div class="text-center">
-            <input type="checkbox" class="accent-emerald-500" />
-          </div>
-          <div class="text-right pr-1 text-secondary">—</div>
-        </div>
-
-      </div>
-
-      <p class="text-[11px] text-secondary mt-1">
-        In the full app, only the pool organizer can mark people paid and changes save to the database.
-      </p>
-    </div>
-
-    <!-- UPLOAD TICKET PHOTOS -->
-    <div class="mt-4 border-t border-slate-800 pt-4">
-      <h4 class="text-sm font-semibold mb-2">Ticket Photos</h4>
-      <p class="text-[12px] text-secondary mb-3">
-        After buying tickets, upload the photos here. In the full version, these will be saved and emailed to the entire pool.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-3 items-center">
-        <button type="button" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm hover:bg-slate-800">
-          Upload Ticket Photos (Demo)
-        </button>
-        <span class="text-[11px] text-secondary">
-          In the full version, uploads will be stored in Supabase Storage.
-        </span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-    <!-- HOW IT WORKS -->
-    <section id="how-it-works" class="border-t border-slate-800 pt-10 mt-6">
-      <h2 class="text-2xl font-bold mb-4 text-center">How this will work (full version)</h2>
-      <div class="grid md:grid-cols-3 gap-6 text-sm text-secondary">
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <h3 class="text-base font-semibold text-white mb-2">1. Create pool & share password</h3>
-          <p>You create a pool, set the password, and share the link + password with your coworkers or friends.</p>
-        </div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <h3 class="text-base font-semibold text-white mb-2">2. They join & pay you offline</h3>
-          <p>They join the list online, but still pay you via cash, CashApp, etc. You mark them as “Paid” inside the dashboard.</p>
-        </div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <h3 class="text-base font-semibold text-white mb-2">3. Upload tickets & email the group</h3>
-          <p>You upload ticket photos. The full version will email those photos or links automatically to everyone in the pool.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- SIMPLE COUNTDOWN SCRIPT (front-end demo only) -->
-  <script>
-    // Set a fake cutoff 15 minutes from now just for demo
-    const cutoff = new Date().getTime() + 15 * 60 * 1000;
-    const countdownEl = document.getElementById("countdown");
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = cutoff - now;
-      if (distance <= 0) {
-        countdownEl.textContent = "CLOSED";
-        return;
+.seo-content{margin-top:36px}.seo-content section{background:#121d30;border:1px solid #2b394e;border-radius:14px;padding:24px;margin:18px 0}.seo-content h2{margin:0 0 12px;font-size:23px}.seo-content li{color:#aebbd0;line-height:1.7;margin:6px 0}.seo-content details{border-top:1px solid #2b394e;padding:14px 0}.seo-content summary{cursor:pointer;font-weight:600}.seo-content a:focus-visible{outline:2px solid #34d399;outline-offset:4px}@media(max-width:600px){.seo-content section{padding:18px}}@media print{.seo-content{display:none!important}}
+</style><link rel="canonical" href="https://www.onlinelottopool.com/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Lotto Pool">
+<meta property="og:title" content="Free Lottery Pool Organizer & Printable Sign-Up Sheets | Online Lotto Pool">
+<meta property="og:description" content="Create a free lottery pool sign-up sheet for coworkers, friends or family. Track participant payments, print pool agreements, and view Powerball and Mega Millions jackpot information. No account required.">
+<meta property="og:url" content="https://www.onlinelottopool.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Lottery Pool Organizer & Printable Sign-Up Sheets | Online Lotto Pool">
+<meta name="twitter:description" content="Create a free lottery pool sign-up sheet for coworkers, friends or family. Track participant payments, print pool agreements, and view Powerball and Mega Millions jackpot information. No account required.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.onlinelottopool.com/#organization",
+      "name": "Online Lotto Pool",
+      "url": "https://www.onlinelottopool.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.onlinelottopool.com/#website",
+      "name": "Online Lotto Pool",
+      "url": "https://www.onlinelottopool.com/",
+      "publisher": {
+        "@id": "https://www.onlinelottopool.com/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.onlinelottopool.com/#organizer",
+      "name": "Free Lottery Pool Organizer",
+      "url": "https://www.onlinelottopool.com/",
+      "description": "Create a free lottery pool sign-up sheet for coworkers, friends or family. Track participant payments, print pool agreements, and view Powerball and Mega Millions jackpot information. No account required.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://www.onlinelottopool.com/#organization"
       }
-      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((distance % (1000 * 60)) / 1000);
-      countdownEl.textContent =
-        String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
     }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
-<!-- Load Supabase Client -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  const supabase = supabase.createClient(
-    "https://YOUR-PROJECT-ID.supabase.co",
-    "YOUR-PUBLIC-ANON-KEY"
-  );
-
-  async function createPool(event) {
-    event.preventDefault();
-
-    const poolName = document.getElementById("poolName").value;
-    const lottery = document.getElementById("lottery").value;
-    const cutoff = document.getElementById("cutoff").value;
-
-    const { data, error } = await supabase
-      .from("pools")
-      .insert([
-        { pool_name: poolName, lottery_type: lottery, cutoff_time: cutoff }
-      ]);
-
-    if (error) {
-      alert("Error creating pool: " + error.message);
-    } else {
-      alert("Pool created successfully!");
-    }
-  }
+  ]
+}
 </script>
-</body>
-</html>
+</head><body><header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a class="site-brand" href="/"><span>Online</span> Lotto Pool</a><div class="site-links"><a href="/" aria-current="page">Home</a><a href="/calculator/">Calculator</a><a href="/printables/">Free Forms</a><a href="/blog/">Blog</a></div></nav></header><main><section class="hero"><div style="color:#34d399;font-weight:700">FREE • NO ACCOUNT REQUIRED</div><h1>Create Your Free <span>Lottery Pool</span></h1><p>Organize a lottery pool for coworkers, friends or family. Fill out the fields below, add participant names if you wish, and generate a printable sign-up and payment tracking sheet.</p></section><section class="games" aria-label="Lottery information"><div class="game" id="powerball-card"><b>POWERBALL</b><div class="muted">Next estimated jackpot</div><strong data-jackpot>Loading…</strong><div data-cash></div><div data-draw></div><div class="lottery-last"><div class="muted" data-last></div><div class="lottery-balls" data-balls></div><div class="muted" data-note></div></div><a href="https://www.powerball.com/" target="_blank" rel="noopener">Check official lottery results</a></div><div class="game" id="megamillions-card"><b>MEGA MILLIONS</b><div class="muted">Next estimated jackpot</div><strong data-jackpot>Loading…</strong><div data-cash></div><div data-draw></div><div class="lottery-last"><div class="muted" data-last></div><div class="lottery-balls" data-balls></div><div class="muted" data-note></div></div><a href="https://www.megamillions.com/" target="_blank" rel="noopener">Check official lottery results</a></div></section><p class="muted no-print" id="lottery-status" role="status">Loading lottery data…</p><p class="muted no-print">Jackpots are estimates. Ticket sales deadlines vary by state. Verify results and drawing dates with the official lottery.</p><section class="panel" id="organizer"><h2>Lottery Pool Information</h2><form id="form"><div class="fields"><div><label for="creator">Pool creator name</label><input id="creator" required maxlength="100" placeholder="Your name"></div><div><label for="group">Pool group name</label><input id="group" required maxlength="100" placeholder="Warehouse Crew"></div><div><label for="date">Drawing date</label><input id="date" type="date" required></div><div><label for="game">Lottery game</label><select id="game"><optgroup label="Multi-state games"><option>Powerball</option><option>Mega Millions</option><option>Lotto America</option></optgroup><optgroup label="State and jurisdiction lotteries"><option value="Arizona Lottery">Arizona Lottery</option><option value="Arkansas Lottery">Arkansas Lottery</option><option value="California Lottery">California Lottery</option><option value="Colorado Lottery">Colorado Lottery</option><option value="Connecticut Lottery">Connecticut Lottery</option><option value="Delaware Lottery">Delaware Lottery</option><option value="Florida Lottery">Florida Lottery</option><option value="Georgia Lottery">Georgia Lottery</option><option value="Idaho Lottery">Idaho Lottery</option><option value="Illinois Lottery">Illinois Lottery</option><option value="Indiana Lottery">Indiana Lottery</option><option value="Iowa Lottery">Iowa Lottery</option><option value="Kansas Lottery">Kansas Lottery</option><option value="Kentucky Lottery">Kentucky Lottery</option><option value="Louisiana Lottery">Louisiana Lottery</option><option value="Maine Lottery">Maine Lottery</option><option value="Maryland Lottery">Maryland Lottery</option><option value="Massachusetts Lottery">Massachusetts Lottery</option><option value="Michigan Lottery">Michigan Lottery</option><option value="Minnesota Lottery">Minnesota Lottery</option><option value="Mississippi Lottery">Mississippi Lottery</option><option value="Missouri Lottery">Missouri Lottery</option><option value="Montana Lottery">Montana Lottery</option><option value="Nebraska Lottery">Nebraska Lottery</option><option value="New Hampshire Lottery">New Hampshire Lottery</option><option value="New Jersey Lottery">New Jersey Lottery</option><option value="New Mexico Lottery">New Mexico Lottery</option><option value="New York Lottery">New York Lottery</option><option value="North Carolina Lottery">North Carolina Lottery</option><option value="North Dakota Lottery">North Dakota Lottery</option><option value="Ohio Lottery">Ohio Lottery</option><option value="Oklahoma Lottery">Oklahoma Lottery</option><option value="Oregon Lottery">Oregon Lottery</option><option value="Pennsylvania Lottery">Pennsylvania Lottery</option><option value="Rhode Island Lottery">Rhode Island Lottery</option><option value="South Carolina Lottery">South Carolina Lottery</option><option value="South Dakota Lottery">South Dakota Lottery</option><option value="Tennessee Lottery">Tennessee Lottery</option><option value="Texas Lottery">Texas Lottery</option><option value="Vermont Lottery">Vermont Lottery</option><option value="Virginia Lottery">Virginia Lottery</option><option value="Washington Lottery">Washington Lottery</option><option value="West Virginia Lottery">West Virginia Lottery</option><option value="Wisconsin Lottery">Wisconsin Lottery</option><option value="Wyoming Lottery">Wyoming Lottery</option><option value="District of Columbia Lottery">District of Columbia Lottery</option><option value="Puerto Rico Lottery">Puerto Rico Lottery</option><option value="U.S. Virgin Islands Lottery">U.S. Virgin Islands Lottery</option></optgroup><option>Other</option></select></div><div id="otherWrap" hidden><label for="other">Specific game name (optional for state lotteries)</label><input id="other" maxlength="80"></div><div><label for="cost">Cost per person ($)</label><input id="cost" type="number" min="0" max="100000" step="1" value="5" required></div><div><label for="slots">Number of participant slots</label><input id="slots" type="number" min="1" max="200" value="20" required></div><div><label for="deadline">Pool payment deadline (Eastern Time)</label><input id="deadline" type="datetime-local" step="300" required></div><div><label for="contact">Organizer contact information (optional)</label><input id="contact" maxlength="150" placeholder="Email address or phone number"></div></div><h3>Participant names (optional)</h3><p class="muted">Blank names become empty lines on your printed sheet. All information stays in this browser session.</p><div class="names" id="names"></div><div style="margin-top:20px"><label for="notes">Additional pool notes (optional)</label><textarea id="notes" maxlength="1500" placeholder="Example: Smaller winnings will be reinvested in the next drawing."></textarea></div><div class="actions"><button type="submit">Generate Lottery Pool Document</button><button type="button" class="secondary" id="clear">Clear Form / Start New Pool</button></div></form></section><section id="result" hidden><div class="actions"><button id="print">Print / Save as PDF</button><button class="secondary" id="edit">Edit document</button></div><p class="print-hint no-print">For clean pages, turn off Headers and footers in your browser’s print settings. Use Letter paper and 100% scale.</p><article class="paper" id="paper"></article></section>
+<div class="seo-content no-print">
+<section>
+<h2>Free Online Lottery Pool Organizer</h2>
+<p>Online Lotto Pool helps coworkers, friends and family prepare printable lottery pool participant agreements without creating an account. Customize your sheet with the organizer name, lottery game, drawing date, contribution amount, payment deadline and up to 200 participant slots. Add names and mark payments received, or leave blank lines for handwritten entries.</p>
+<p>This is an independent organizational tool, not a lottery ticket seller or payment service. Organizers are responsible for complying with local laws and workplace policies.</p>
+</section>
+<section>
+<h2>How to Create a Lottery Pool Sign-Up Sheet</h2>
+<ol><li>Enter your pool organizer and group information.</li><li>Select the lottery game and drawing date.</li><li>Set the contribution amount and payment deadline.</li><li>Choose the number of participant slots and optionally enter names and payment status.</li><li>Add any agreed pool rules in the notes field.</li><li>Generate the document, then print it or save it as a PDF.</li></ol>
+<p>Agree on participation and prize distribution rules before purchasing tickets. Keep payment records and privately share copies of pool tickets with eligible participants.</p>
+<p><a href="/printables/">Download free blank lottery pool forms and agreements</a> if you prefer to fill them out by hand.</p>
+</section>
+<section>
+<h2>Powerball and Mega Millions Jackpot Information</h2>
+<p>The jackpot cards above display available estimated jackpots, cash options, drawing dates and previously reported winning numbers. Information may be delayed or unavailable; always verify it with the official lottery before relying on it.</p>
+<p>Use our <a href="/calculator/">free lottery tax and winnings calculator</a> to estimate cash or annuity payouts after taxes and calculate an equal share for each eligible pool participant.</p>
+</section>
+<section>
+<h2>Frequently Asked Questions</h2>
+<details><summary>Is the lottery pool organizer free?</summary><p>Yes. You can create and print a personalized participant sheet without an account or subscription.</p></details>
+<details><summary>How many participants can I add?</summary><p>The organizer supports 1 to 200 participant slots. Larger documents are divided into printable pages.</p></details>
+<details><summary>Can I track who has paid?</summary><p>Yes. Each participant has a Paid checkbox for recording payment status. The website does not collect or process contributions.</p></details>
+<details><summary>Can I save my lottery pool agreement as a PDF?</summary><p>Yes. Generate your document and select Print / Save as PDF, then choose the PDF option in your browser's print dialog.</p></details>
+<details><summary>Can I buy lottery tickets on this website?</summary><p>No. Online Lotto Pool is an independent organizational and informational tool. It does not sell tickets or handle payments.</p></details>
+<details><summary>Does the organizer save my participant information online?</summary><p>The organizer processes entered information in your browser. Save or print your document before leaving the page if you need to retain it.</p></details>
+<details><summary>Is the generated agreement legally binding?</summary><p>That depends on applicable laws and circumstances. The document is a general template, not legal advice.</p></details>
+</section>
+<section>
+<h2>Lottery Pool Tips and Guides</h2>
+<ul><li><a href="/blog/how-to-run-a-fair-work-lotto-pool/">How to Run a Fair Work Lotto Pool</a></li><li><a href="/blog/how-to-start-a-safe-office-pool/">How to Start a Safe Office Lottery Pool</a></li><li><a href="/blog/what-to-do-once-youve-won/">What to Do Once You've Won the Lottery</a></li></ul>
+<p><a href="/blog/">View all lottery pool guides</a></p>
+</section>
+</div>
+</main><footer class="site">OnlineLottoPool.com • Independent organization tool. No ticket sales or payments handled.</footer><script>
+const $=id=>document.getElementById(id);const names=$('names');$('deadline').addEventListener('change',()=>{const el=$('deadline');if(!el.value)return;const d=new Date(el.value+'Z');if(!Number.isFinite(d.getTime()))return;const rounded=new Date(Math.round(d.getTime()/300000)*300000);el.value=rounded.toISOString().slice(0,16);});let saved=[];function renderNames(){Array.from(names.querySelectorAll('.name')).forEach((el,i)=>saved[i]={name:el.querySelector('input[type=text]').value,paid:el.querySelector('input[type=checkbox]').checked});let n=Math.min(200,Math.max(1,Math.floor(Number($('slots').value)||1)));names.replaceChildren();for(let i=0;i<n;i++){let row=document.createElement('div');row.className='name';let s=document.createElement('span');s.textContent=(i+1)+'.';let input=document.createElement('input');input.type='text';input.id='participant-'+(i+1);input.name='participant_'+(i+1);input.placeholder='Participant name';input.setAttribute('aria-label','Participant '+(i+1));input.maxLength=100;input.value=saved[i]?.name||'';let paid=document.createElement('input');paid.type='checkbox';paid.id='participant-paid-'+(i+1);paid.name='participant_paid_'+(i+1);paid.checked=!!saved[i]?.paid;paid.setAttribute('aria-label','Participant '+(i+1)+' paid');let label=document.createElement('label');label.className='paid-label';label.append(paid,document.createTextNode('Paid'));row.append(s,input,label);names.append(row)}}$('slots').addEventListener('input',renderNames);renderNames();$('game').addEventListener('change',()=>{$('otherWrap').hidden=!($('game').value==='Other'||$('game').value.endsWith(' Lottery'));$('other').required=$('game').value==='Other'});const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});function dateText(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{dateStyle:'long'})}function deadlineText(s){const [d,t]=s.split('T');let [h,m]=t.split(':').map(Number);return dateText(d)+' '+(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM')+' ET'}$('form').addEventListener('submit',e=>{e.preventDefault();if(Number($('cost').value)<=0){alert('Enter a positive contribution.');return}if($('deadline').value.slice(0,10)>$('date').value){alert('The payment deadline must not be after the drawing date.');return}let game=$('game').value==='Other'?$('other').value:$('game').value+(!$('otherWrap').hidden&&$('other').value.trim()?' — '+$('other').value.trim():'');let rows=Array.from(names.querySelectorAll('.name')).map(row=>({value:row.querySelector('input[type=text]').value,paid:row.querySelector('input[type=checkbox]').checked}));let details=[['Pool organizer',$('creator').value],['Group name',$('group').value],['Lottery game',game],['Drawing date',dateText($('date').value)],['Contribution per person',money($('cost').value)],['Payment deadline',deadlineText($('deadline').value)]];if($('contact').value.trim())details.push(['Organizer contact',$('contact').value.trim()]);$('paper').innerHTML='<h2>LOTTERY POOL PARTICIPANT AGREEMENT</h2><div class="details">'+details.map(([k,v])=>'<div><b>'+esc(k)+':</b> '+esc(v)+'</div>').join('')+'</div><p><b>Participation terms:</b> Only individuals listed on this sheet whose full contribution is received by the stated deadline are eligible to participate in this pool. The paid checkbox records receipt of payment. Unless otherwise agreed in writing, eligible paid participants share equally in distributable winnings from tickets purchased specifically for this pool and drawing, subject to applicable laws and taxes. The organizer should retain payment records and copies of pool tickets. Participants should review and agree to these terms before contributing.</p>'+($('notes').value.trim()?'<p class="pool-notes"><b>Additional pool notes:</b> '+esc($('notes').value.trim())+'</p>':'')+'<table><thead><tr><th>#</th><th>Participant name</th><th>Paid</th><th>#</th><th>Participant name</th><th>Paid</th></tr></thead><tbody>'+Array.from({length:Math.ceil(rows.length/2)},(_,i)=>'<tr>'+[i*2,i*2+1].map(j=>rows[j]?'<td>'+(j+1)+'</td><td>'+esc(rows[j].value.trim())+'&nbsp;</td><td><span class="square'+(rows[j].paid?' checked':'')+'">'+(rows[j].paid?'&#10003;':'')+'</span></td>':'<td class="empty"></td><td class="empty"></td><td class="empty"></td>').join('')+'</tr>').join('')+'</tbody></table><p>Total collected: $________________ &nbsp; Paid participants: __________</p><footer>Generated at OnlineLottoPool.com • General template, not legal advice.</footer>';paginatePaper($('group').value,game,dateText($('date').value));$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'})});function paginatePaper(group,game,date){
+ const paper=$('paper'), table=paper.querySelector('table'), head=table.tHead.cloneNode(true), rows=Array.from(table.tBodies[0].rows), intro=Array.from(paper.children).slice(0,Array.from(paper.children).indexOf(table)), summary=table.nextElementSibling.cloneNode(true);summary.className='summary';
+ const pages=[];const measure=document.createElement('div');measure.className='paper measure-sheet';document.body.append(measure);
+ function newPage(){const sheet=document.createElement('section');sheet.className='sheet';const content=document.createElement('div');content.className='content';if(!pages.length)intro.forEach(n=>content.append(n.cloneNode(true)));else{const h=document.createElement('h2');h.className='continued';h.textContent='LOTTERY POOL PARTICIPANT AGREEMENT — CONTINUED';content.append(h)}const t=document.createElement('table');t.append(head.cloneNode(true),document.createElement('tbody'));content.append(t);const footer=document.createElement('footer');footer.innerHTML='<div class="footer-id">'+esc(group)+' | '+esc(game)+' | '+esc(date)+'</div><div class="footer-bottom"><span>OnlineLottoPool.com • General template, not legal advice.</span><span class="page-number">Page 200 of 200</span></div>';sheet.append(content,footer);measure.append(sheet);const p={sheet,content,body:t.tBodies[0],footer};pages.push(p);return p}
+ function fits(p){return p.content.getBoundingClientRect().bottom+8<=p.footer.getBoundingClientRect().top && p.footer.getBoundingClientRect().bottom<=p.sheet.getBoundingClientRect().bottom-16}
+ let p=newPage();for(const row of rows){const copy=row.cloneNode(true);p.body.append(copy);if(!fits(p)){copy.remove();p=newPage();p.body.append(copy)}}p.content.append(summary);if(!fits(p)){summary.remove();const last=p.body.lastElementChild;if(last){last.remove();p=newPage();p.body.append(last)}else p=newPage();p.content.append(summary)}
+ paper.replaceChildren(...pages.map((p,i)=>{p.footer.querySelector('.page-number').textContent='Page '+(i+1)+' of '+pages.length;return p.sheet}));measure.remove();
+}
+$('clear').onclick=()=>{if(!confirm('Clear all pool information and start a new pool?'))return;$('form').reset();names.replaceChildren();saved=[];$('otherWrap').hidden=true;$('other').required=false;$('result').hidden=true;$('paper').replaceChildren();renderNames();$('organizer').scrollIntoView({behavior:'smooth'});};$('print').onclick=()=>window.print();$('edit').onclick=()=>$('organizer').scrollIntoView({behavior:'smooth'});
 
-  
-</body>
-</html>
+// Read cached results only; no API credentials are exposed to visitors.
+(() => {
+ const endpoint = 'https://odd-field-f6cf.max63llc.workers.dev/api/results';
+ const status = document.getElementById('lottery-status');
+ const gameSelect = document.getElementById('game');
+ const dateInput = document.getElementById('date');
+ const games = {Powerball:'powerball','Mega Millions':'megamillions'};
+ let results = {}, autoDate = '';
+ const dateOnly = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0,10) : '';
+ const pretty = value => {const d=dateOnly(value);return d ? new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}) : 'Unavailable';};
+ const todayET = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ function fresh(data){const t=Date.parse(data?.updatedAt);return Number.isFinite(t)&&Date.now()-t<12*60*60*1000&&t<=Date.now()+60000;}
+ function fillDate(){const data=results[games[gameSelect.value]];const next=dateOnly(data?.nextDrawDate);if(dateInput.value && dateInput.value!==autoDate)return;if(fresh(data)&&next&&next>=todayET()){dateInput.value=next;autoDate=next;}else{dateInput.value='';autoDate='';}}
+ function render(key,data){const card=document.getElementById(key+'-card');const set=(selector,value)=>card.querySelector(selector).textContent=value;const balls=card.querySelector('[data-balls]');balls.replaceChildren();if(!data){set('[data-jackpot]','Unavailable');return false;}const current=fresh(data)&&dateOnly(data.nextDrawDate)>=todayET();set('[data-jackpot]',current?(data.nextJackpot||'Unavailable'):'Check official site');set('[data-cash]',current&&data.nextCash?'Cash option: '+data.nextCash:'');set('[data-draw]',current?'Next drawing: '+pretty(data.nextDrawDate):'Current drawing information unavailable');set('[data-last]','Last reported drawing: '+pretty(data.lastDrawDate));for(const [numbers,special] of [[data.winningNumbers,false],[data.additionalNumbers,true]]){if(!Array.isArray(numbers))continue;for(const number of numbers){if(!/^\d{1,2}$/.test(String(number)))continue;const ball=document.createElement('span');ball.className='lottery-ball'+(special?' special':'');ball.textContent=number;if(special)ball.setAttribute('aria-label',(key==='powerball'?'Powerball ':'Mega Ball ')+number);balls.append(ball);}}set('[data-note]',data.note||'');return current;}
+ gameSelect.addEventListener('change',fillDate);
+ document.getElementById('clear').addEventListener('click',()=>{if(!dateInput.value)autoDate='';});
+ (async()=>{try{const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('Results unavailable');results=await response.json();const states=['powerball','megamillions'].map(key=>render(key,results[key]));const times=['powerball','megamillions'].map(key=>Date.parse(results[key]?.updatedAt)).filter(Number.isFinite);status.textContent=states.every(Boolean)&&times.length?'Lottery data retrieved: '+new Date(Math.min(...times)).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'})+'.':'Some lottery information may be outdated or unavailable. Check official lottery sites.';fillDate();}catch(error){for(const key of ['powerball','megamillions'])render(key,null);status.textContent='Lottery data temporarily unavailable. You can still create your pool manually.';}})();
+})();
+</script></body></html>
