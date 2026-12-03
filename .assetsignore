@@ -1,0 +1,14 @@
+.git/
+.github/
+.gitignore
+.assetsignore
+worker.js
+wrangler.jsonc
+node_modules/
+package.json
+package-lock.json
+README.md
+.env*
+.dev.vars*
+create-pool/
+join.html
