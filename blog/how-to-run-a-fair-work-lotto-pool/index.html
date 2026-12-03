@@ -1,188 +1,580 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>How to Run a Fair Work Lotto Pool | Online Lotto Pool</title>
 
-  <!-- Tailwind CDN (same idea as your main page) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <meta name="description" content="Learn how to organize a fair workplace lottery pool, establish clear rules, track participant payments, share ticket copies, and split lottery winnings." />
+
+  <link rel="canonical" href="https://www.onlinelottopool.com/blog/how-to-run-a-fair-work-lotto-pool/" />
+  <link rel="icon" href="/favicon.ico" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to Run a Fair Work Lotto Pool",
+    "description": "A step-by-step guide to organizing a fair workplace lottery pool, tracking payments, sharing ticket copies, and splitting winnings.",
+    "url": "https://www.onlinelottopool.com/blog/how-to-run-a-fair-work-lotto-pool/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.onlinelottopool.com/blog/how-to-run-a-fair-work-lotto-pool/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Online Lotto Pool",
+      "url": "https://www.onlinelottopool.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Lotto Pool",
+      "url": "https://www.onlinelottopool.com/"
+    },
+    "inLanguage": "en-US"
+  }
+  </script>
 
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #111827;
+    * {
+      box-sizing: border-box;
     }
-    .bg-dark-navy { background-color: #111827; }
-    .bg-card-gray { background-color: #1F2937; }
-    .text-secondary-gray { color: #9CA3AF; }
-    .text-emerald-accent { color: #10B981; }
+
+    body {
+      margin: 0;
+      background: #080e1c;
+      color: #edf3fc;
+      font: 16px system-ui, sans-serif;
+    }
+
+    header.site-header {
+      display: block;
+      padding: 20px 18px;
+      border-bottom: 1px solid #29354a;
+    }
+
+    .site-header .site-nav {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-header .site-brand {
+      font-size: 23px;
+      font-weight: 750;
+      color: #edf3fc;
+      text-decoration: none;
+    }
+
+    .site-brand span {
+      color: #34d399;
+    }
+
+    .site-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .site-header .site-links a {
+      color: #edf3fc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .site-header .site-links a.active,
+    .site-header .site-links a:hover {
+      color: #34d399;
+    }
+
+    .site-header .site-links a.active {
+      font-weight: 700;
+    }
+
+    a {
+      color: #71e4bb;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #34d399;
+      outline-offset: 4px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 24px 18px 60px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #aebbd0;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+    }
+
+    article {
+      background: #121d30;
+      border: 1px solid #2b394e;
+      border-radius: 14px;
+      padding: 36px;
+    }
+
+    .category {
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 12px 0 20px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin: 0 0 12px;
+    }
+
+    p, li {
+      color: #aebbd0;
+      line-height: 1.75;
+    }
+
+    strong {
+      color: #edf3fc;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    article section {
+      margin-top: 32px;
+    }
+
+    .disclaimer {
+      font-size: 13px;
+      color: #aebbd0;
+    }
+
+    .cta {
+      margin-top: 36px;
+      padding: 26px;
+      border: 1px solid #34d399;
+      border-radius: 14px;
+      background: #0a1322;
+    }
+
+    .cta h2 {
+      color: #34d399;
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: #34d399;
+      color: #05251b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .button.secondary {
+      background: #25344b;
+      color: #edf3fc;
+    }
+
+    .button:hover {
+      filter: brightness(1.1);
+    }
+
+    .related {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #2b394e;
+    }
+
+    footer.site {
+      text-align: center;
+      color: #aebbd0;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      article {
+        padding: 20px;
+      }
+
+      .cta {
+        padding: 18px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .cta-links {
+        flex-direction: column;
+      }
+
+      .button {
+        text-align: center;
+      }
+    }
   </style>
 </head>
-<body class="bg-dark-navy text-white min-h-screen">
 
-  <!-- Top bar -->
-  <header class="border-b border-gray-700/60 mb-8">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/" class="font-extrabold tracking-tight text-lg flex items-center">
-        <span class="text-emerald-accent mr-2">●</span>
-        Online Lotto Pool
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+
+      <a class="site-brand" href="/">
+        <span>Online</span> Lotto Pool
       </a>
-      <a href="/" class="text-sm text-secondary-gray hover:text-white">Back to Home</a>
-    </div>
+
+      <div class="site-links">
+        <a href="/">Home</a>
+        <a href="/calculator/">Calculator</a>
+        <a href="/printables/">Free Forms</a>
+        <a href="/blog/" class="active">Blog</a>
+      </div>
+
+    </nav>
   </header>
 
-  <!-- Blog content -->
-  <main class="max-w-4xl mx-auto px-4 pb-16">
-    <article class="bg-card-gray/60 border border-gray-700 rounded-3xl p-6 md:p-10 shadow-xl">
-      <p class="text-sm text-secondary-gray mb-3 uppercase tracking-wide">
-        Blog • Lotto Pool Tips
+  <main>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> /
+      <a href="/blog/">Blog</a> /
+      Work Lottery Pools
+    </nav>
+
+    <article>
+
+      <div class="category">Guide • Work Pools</div>
+
+      <h1>How to Run a Fair Work Lotto Pool</h1>
+
+      <p>
+        Work lottery pools can be a fun way for coworkers to team up
+        and dream big together — as long as everyone understands
+        the rules and everything is handled fairly.
+        Here's a simple guide you can follow and share with your
+        team to keep things clear.
       </p>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">
-        How to Run a Fair Work Lotto Pool
-      </h1>
-      <p class="text-secondary-gray mb-6">
-        Work lottery pools can be a fun way for coworkers to team up and dream big together —
-        as long as everyone understands the rules and everything is handled fairly.
-        Here’s a simple guide you can follow (and share with your team) to keep things clear.
-      </p>
 
-      <div class="space-y-6 text-sm md:text-base leading-relaxed text-gray-200">
-        <section>
-          <h2 class="font-bold text-xl mb-2">1. Pick a Clear Organizer</h2>
-          <p class="text-secondary-gray">
-            Choose one person to act as the <strong>pool organizer</strong>. This person is responsible for:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Setting the rules and sharing them with everyone.</li>
-            <li>Collecting money from participants.</li>
-            <li>Buying the tickets on time.</li>
-            <li>Uploading or sharing pictures of the tickets before the draw.</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            If you use a site like <strong>Online Lotto Pool</strong>, the organizer can also manage the
-            participant list, mark who’s paid, and upload ticket photos in one place.
-          </p>
-        </section>
+      <section>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">2. Write Down the Rules</h2>
-          <p class="text-secondary-gray">
-            Don’t rely on memory or casual talks. Put your rules in writing where everyone can see them.
-            At minimum, include:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Which game(s) you’re playing (Powerball, Mega Millions, etc.).</li>
-            <li>The draw date(s) covered by each pool.</li>
-            <li>How much each person pays per share.</li>
-            <li>When money is due (cutoff time).</li>
-            <li>What happens with small prizes vs. big jackpots.</li>
-            <li>Who is included in the pool (names clearly listed).</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            A written rule sheet or a dedicated pool page online avoids drama later.
-          </p>
-        </section>
+        <h2>1. Pick a Clear Organizer</h2>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">3. Use a Clear Payment System</h2>
-          <p class="text-secondary-gray">
-            Decide exactly <strong>how people pay</strong> and how you’ll confirm it. Some groups use:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Cash, collected in advance.</li>
-            <li>Payment apps (Cash App, PayPal, etc.), logged by the organizer.</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            Whatever method you use, make sure participants know they’re only in the pool
-            once they’re marked as <strong>PAID</strong> on the list.
-          </p>
-          <p class="text-xs text-gray-500 mt-1">
-            (Always follow your local laws and workplace policies when collecting money.)
-          </p>
-        </section>
+        <p>
+          Choose one person to act as the
+          <strong>pool organizer</strong>.
+          This person is responsible for:
+        </p>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">4. Share the Ticket Photos</h2>
-          <p class="text-secondary-gray">
-            This is one of the most important trust steps. Before the draw:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Buy the tickets.</li>
-            <li>Take clear photos of each ticket (front, numbers, date).</li>
-            <li>Share the photos with everyone in the pool.</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            If your pool uses an online platform, the organizer can simply upload the photos once
-            and have them emailed or displayed to all participants.
-          </p>
-        </section>
+        <ul>
+          <li>Setting the rules and sharing them with everyone.</li>
+          <li>Collecting money from participants.</li>
+          <li>Buying the tickets on time.</li>
+          <li>Sharing pictures of the tickets before the drawing.</li>
+        </ul>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">5. Decide How You’ll Split Winnings</h2>
-          <p class="text-secondary-gray">
-            Before tickets are bought, everyone should know:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Are prizes split <strong>equally per person</strong> or <strong>per share</strong>?</li>
-            <li>Will small prizes be paid out or rolled into future pools?</li>
-            <li>Who will physically claim the prize if it’s big?</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            Put this in writing so there’s no confusion if you actually hit a big win.
-          </p>
-        </section>
+        <p>
+          Use the free
+          <a href="/">Online Lotto Pool Organizer</a>
+          to generate a printable participant agreement,
+          record participant names, establish payment deadlines,
+          and track who has paid.
+        </p>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">6. Keep a History of Pools</h2>
-          <p class="text-secondary-gray">
-            Keeping a simple history helps everyone feel confident:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Dates of each pool.</li>
-            <li>Who participated.</li>
-            <li>Ticket photos.</li>
-            <li>Any prizes won and how they were handled.</li>
-          </ul>
-          <p class="text-secondary-gray mt-2">
-            Over time, this also shows your group how often you’ve played and how much you’ve
-            put toward tickets.
-          </p>
-        </section>
+      </section>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">7. Respect Workplace Rules</h2>
-          <p class="text-secondary-gray">
-            Some workplaces have specific rules about gambling, pools, or collecting money on site.
-            Make sure your pool:
-          </p>
-          <ul class="list-disc list-inside text-secondary-gray mt-2 space-y-1">
-            <li>Doesn’t pressure anyone to join.</li>
-            <li>Stays friendly and optional.</li>
-            <li>Doesn’t interfere with work.</li>
-          </ul>
-          <p class="text-xs text-gray-500 mt-1">
-            This article is for general information only and is not legal advice. Always
-            follow your local laws and company policies.
-          </p>
-        </section>
+      <section>
 
-        <section>
-          <h2 class="font-bold text-xl mb-2">Final Thoughts</h2>
-          <p class="text-secondary-gray">
-            A work lotto pool should be fun, not stressful. With clear rules, written
-            expectations, and a transparent way to track payments and ticket photos, you can
-            keep everything fair for everyone involved.
-          </p>
-          <p class="text-secondary-gray mt-2">
-            If you’re the organizer, tools like <strong>Online Lotto Pool</strong> can help you
-            manage members, passwords, and cut-off times in one place — so you can focus on
-            the fun part: watching the numbers draw.
-          </p>
-        </section>
+        <h2>2. Write Down the Rules</h2>
+
+        <p>
+          Don't rely on memory or casual conversations.
+          Put your rules in writing where everyone can see them.
+          At minimum, include:
+        </p>
+
+        <ul>
+          <li>Which games you're playing, such as Powerball or Mega Millions.</li>
+          <li>The drawing dates covered by each pool.</li>
+          <li>How much each person pays per share.</li>
+          <li>When money is due, including the cutoff time.</li>
+          <li>What happens with small prizes and large jackpots.</li>
+          <li>Who is included in the pool.</li>
+        </ul>
+
+        <p>
+          A written rule sheet helps prevent misunderstandings.
+          Visit our
+          <a href="/printables/">free printable lottery pool forms</a>
+          to help keep your group organized.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>3. Use a Clear Payment System</h2>
+
+        <p>
+          Decide exactly <strong>how people pay</strong>
+          and how you'll confirm receipt of their contributions.
+          Some groups use:
+        </p>
+
+        <ul>
+          <li>Cash, collected in advance.</li>
+          <li>Permitted electronic payment methods, where allowed.</li>
+        </ul>
+
+        <p>
+          Make sure participants understand the payment deadline
+          and eligibility requirements before contributing.
+          Record each payment accurately and resolve discrepancies
+          before purchasing tickets.
+        </p>
+
+        <p>
+          The free Online Lotto Pool Organizer includes payment
+          checkboxes on its printable participant sheet.
+          Online Lotto Pool does not collect or process payments.
+        </p>
+
+        <p class="disclaimer">
+          Always follow applicable laws, workplace policies,
+          and payment provider terms.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>4. Share the Ticket Photos</h2>
+
+        <p>
+          Sharing ticket copies is an important step in building
+          trust among participants. Before the drawing:
+        </p>
+
+        <ul>
+          <li>Purchase the agreed-upon pool tickets.</li>
+          <li>Take clear photos of each ticket and its drawing date.</li>
+          <li>Privately share the photos with eligible participants.</li>
+          <li>Keep the original tickets in a secure location.</li>
+        </ul>
+
+        <p>
+          Use a private group message or email to distribute
+          ticket copies. Avoid posting ticket barcodes,
+          claim information, or participant details publicly.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>5. Decide How You'll Split Winnings</h2>
+
+        <p>
+          Before tickets are purchased, everyone should understand
+          how winnings will be distributed.
+        </p>
+
+        <ul>
+          <li>Are prizes split equally per person or per share?</li>
+          <li>Will small prizes be distributed or reinvested?</li>
+          <li>Who will claim a prize on behalf of the group?</li>
+          <li>How will applicable taxes be handled?</li>
+        </ul>
+
+        <p>
+          Put these decisions in writing before the drawing
+          to reduce confusion if your group wins.
+        </p>
+
+        <p>
+          Our free
+          <a href="/calculator/">Lottery Winnings Calculator</a>
+          can help estimate how winnings may be divided
+          among pool participants.
+        </p>
+
+        <p class="disclaimer">
+          Calculator results are estimates, not guarantees
+          or professional tax advice.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>6. Keep a History of Pools</h2>
+
+        <p>
+          Maintaining records helps everyone feel confident
+          that the pool is being managed transparently.
+          Keep copies of:
+        </p>
+
+        <ul>
+          <li>Dates of each pool and drawing.</li>
+          <li>Participant agreements and payment records.</li>
+          <li>Ticket photos.</li>
+          <li>Any prizes won and how they were distributed.</li>
+        </ul>
+
+        <p>
+          Over time, these records also help your group understand
+          how often it has participated and how much money
+          has been spent on tickets.
+        </p>
+
+        <p>
+          You can print or save your completed participant
+          agreements as PDF files using the
+          <a href="/">free lottery pool organizer</a>.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>7. Respect Workplace Rules</h2>
+
+        <p>
+          Some workplaces have specific rules about gambling,
+          lottery pools, or collecting money on site.
+          Make sure your pool:
+        </p>
+
+        <ul>
+          <li>Complies with workplace policies and applicable laws.</li>
+          <li>Doesn't pressure anyone to join.</li>
+          <li>Remains friendly and entirely optional.</li>
+          <li>Doesn't interfere with work responsibilities.</li>
+        </ul>
+
+        <p>
+          Only participate if you are legally eligible,
+          and never spend more than you can afford to lose.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Final Thoughts</h2>
+
+        <p>
+          A work lotto pool should be fun, not stressful.
+          With clear rules, written expectations, accurate
+          payment records, and transparent ticket sharing,
+          you can reduce misunderstandings and keep
+          the group organized.
+        </p>
+
+        <p>
+          Online Lotto Pool provides free tools to help organizers
+          create printable participant agreements, access useful
+          forms, and estimate potential prize distributions.
+          No account is required.
+        </p>
+
+      </section>
+
+      <div class="cta">
+
+        <h2>Free Lottery Pool Organizer</h2>
+
+        <p>
+          Generate a printable lottery pool participant agreement
+          with names, payment checkboxes, drawing dates,
+          contribution amounts, and payment deadlines.
+          Completely free. No account required.
+        </p>
+
+        <div class="cta-links">
+          <a class="button" href="/">
+            Create Your Free Lottery Pool
+          </a>
+
+          <a class="button secondary" href="/printables/">
+            Free Printable Forms
+          </a>
+
+          <a class="button secondary" href="/calculator/">
+            Winnings Calculator
+          </a>
+        </div>
+
       </div>
+
+      <div class="related">
+
+        <h2>Related Guide</h2>
+
+        <p>
+          <a href="/blog/how-to-start-a-safe-office-pool/">
+            How to Start a Safe Office Pool →
+          </a>
+        </p>
+
+        <p>
+          <a href="/blog/">← Back to all blog articles</a>
+        </p>
+
+      </div>
+
+      <p class="disclaimer">
+        This article is for general informational purposes only
+        and does not constitute legal, financial, or tax advice.
+        Always follow applicable laws and workplace policies.
+        Online Lotto Pool is an independent organization tool
+        and does not sell lottery tickets or process payments.
+      </p>
+
     </article>
+
   </main>
+
+  <footer class="site">
+    OnlineLottoPool.com • Independent organization tool.
+    No ticket sales or payments handled.
+  </footer>
+
 </body>
 </html>
