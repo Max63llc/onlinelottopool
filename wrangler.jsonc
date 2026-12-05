@@ -6,7 +6,19 @@
     "directory": "./",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/",
+      "/calculator*",
+      "/printables*",
+      "/lottery-number-generator*",
+      "/blog*",
+      "/about*",
+      "/contact*",
+      "/privacy-policy*",
+      "/terms-of-use*",
+      "/responsible-play*",
+      "/api/*"
+    ]
   },
   "workers_dev": true,
   "preview_urls": true,
