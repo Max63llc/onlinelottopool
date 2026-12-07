@@ -388,10 +388,41 @@
     }
   </style>
 <style>.olp-footer{border-top:1px solid #29354a;background:#0a1322}.olp-footer-inner{max-width:1000px;margin:auto;padding:18px}.olp-brand{font-size:24px;font-weight:750;color:#edf3fc;text-decoration:none}.olp-brand span{color:#34d399}.olp-footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:650px;margin:24px auto;text-align:left}.olp-footer-grid a{display:block;margin:10px 0;text-decoration:none}.olp-footer h3{color:#edf3fc;font-size:16px}.olp-footer p{font-size:14px}.olp-small{background:#25344b;color:#edf3fc;font-size:13px;padding:9px 12px}.olp-consent{position:fixed;bottom:16px;left:16px;right:16px;max-width:650px;margin:auto;background:#121d30;border:1px solid #3b4b63;border-radius:12px;padding:18px;z-index:1000;box-shadow:0 8px 32px #0008}.olp-consent h3{margin:0}.olp-consent p{font-size:14px;margin:8px 0 14px}.olp-choices{display:flex;gap:10px;flex-wrap:wrap}.olp-choices button{background:#25344b;color:#edf3fc;font-size:14px}.olp-choices button:focus-visible,.olp-small:focus-visible{outline:2px solid #34d399;outline-offset:3px}@media(max-width:480px){.olp-footer-grid{gap:12px}.olp-footer-grid a{font-size:14px}}@media print{.olp-footer,.olp-consent{display:none!important}}.olp-footer button,.olp-consent button{margin-top:0}.olp-footer a{color:#71e4bb}.olp-footer .olp-brand{color:#edf3fc}.olp-footer{text-align:center;color:#aebbd0;padding:20px}.olp-consent button,.olp-footer button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font:600 14px system-ui,sans-serif}[hidden]{display:none!important}</style>
+<style>
+.olp-manual-ad{margin:32px 0;padding:16px 0;min-width:0;text-align:center}
+.olp-manual-ad[hidden]{display:none!important}
+.olp-manual-ad-label{font:12px system-ui,sans-serif;color:#aebbd0;margin-bottom:8px}
+@media print{.olp-manual-ad{display:none!important}}
+</style>
 <script>
-// Version 3: advertising integration staged; do not enable until privacy and licensing checks are complete.
-(()=>{const enabled=false; if(!enabled || location.hostname!=='www.onlinelottopool.com')return;
-const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anonymous';tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6141688075549025';document.head.append(tag);})();
+// Version 3: manual advertising staged; keep disabled until privacy and licensing checks are complete.
+(()=>{
+  const enabled=false;
+  if(!enabled || location.hostname!=='www.onlinelottopool.com')return;
+  document.addEventListener('DOMContentLoaded',()=>{
+    const slots=document.querySelectorAll('.olp-manual-ad[data-slot]');
+    if(!slots.length)return;
+    const tag=document.createElement('script');
+    tag.async=true;
+    tag.crossOrigin='anonymous';
+    tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6141688075549025';
+    tag.addEventListener('load',()=>{
+      for(const slot of slots){
+        const ad=document.createElement('ins');
+        ad.className='adsbygoogle';
+        ad.style.display='block';
+        ad.dataset.adClient='ca-pub-6141688075549025';
+        ad.dataset.adSlot=slot.dataset.slot;
+        ad.dataset.adFormat='auto';
+        ad.dataset.fullWidthResponsive='true';
+        slot.append(ad);
+        slot.hidden=false;
+        try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(error){slot.hidden=true;}
+      }
+    },{once:true});
+    document.head.append(tag);
+  },{once:true});
+})();
 </script>
 </head>
 
@@ -427,7 +458,10 @@ const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anony
       printer-friendly PDFs. No account required.
     </p>
 
-    <div class="grid">
+    
+<!-- OLP - Printables - Top Banner -->
+<div class="olp-manual-ad no-print" data-slot="9449590853" hidden><div class="olp-manual-ad-label">Advertisement</div></div>
+<div class="grid">
 
       <article>
 
@@ -907,7 +941,10 @@ const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anony
       contributions, or process payments.
     </p>
 
-  </main>
+  
+<!-- OLP - Printables - Bottom Banner -->
+<div class="olp-manual-ad no-print" data-slot="9978852707" hidden><div class="olp-manual-ad-label">Advertisement</div></div>
+</main>
 
   <footer class="site olp-footer no-print"><div class="olp-footer-inner"><a class="olp-brand" href="/"><span>Online</span> Lotto Pool</a><p>Free tools to organize lottery pools, calculate potential winnings and prepare printable agreements.</p><div class="olp-footer-grid"><section><h3>Quick Links</h3><a href="/">Home</a><a href="/calculator/">Lotto Pool Calculator</a><a href="/printables/">Free Lotto Pool Forms</a><a href="/lottery-number-generator/">Lotto Number Generator</a><a href="/blog/">Blog</a></section><section><h3>Information &amp; Support</h3><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/responsible-play/">Responsible Play</a></section></div><p>Independent resource. Not affiliated with any official lottery. No ticket sales or pool payments handled.</p><p>© 2026 Online Lotto Pool. All rights reserved.</p><button type="button" class="olp-small" id="olp-settings">Cookie Settings</button> <button type="button" class="olp-small" id="olp-top">Back to Top ↑</button></div></footer>
 <section id="olp-consent" class="olp-consent no-print" aria-label="Cookie preferences" hidden><h3>Your privacy choices</h3><p>We use optional Google Analytics to understand website traffic. You can accept or decline analytics cookies. The lottery tools work either way. <a href="/privacy-policy/">Privacy Policy</a></p><div class="olp-choices"><button type="button" id="olp-accept">Accept analytics</button><button type="button" id="olp-decline">Decline analytics</button></div></section>
