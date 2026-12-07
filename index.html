@@ -71,7 +71,9 @@ header.site-header{display:block;padding:20px 18px;border-bottom:1px solid #2935
 // Version 3: manual advertising staged; keep disabled until privacy and licensing checks are complete.
 (()=>{
   const enabled=false;
-  if(!enabled || location.hostname!=='www.onlinelottopool.com')return;
+  const params=new URLSearchParams(location.search);
+  const privacyTest=params.get('olp_privacy_test')==='1' && params.get('fc')==='alwaysshow' && ['gdpr','ccpa','usfl','usnat'].includes(params.get('fctype'));
+  if(location.hostname!=='www.onlinelottopool.com' || (!enabled && !privacyTest))return;
   document.addEventListener('DOMContentLoaded',()=>{
     const slots=document.querySelectorAll('.olp-manual-ad[data-slot]');
     if(!slots.length)return;
@@ -80,6 +82,7 @@ header.site-header{display:block;padding:20px 18px;border-bottom:1px solid #2935
     tag.crossOrigin='anonymous';
     tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6141688075549025';
     tag.addEventListener('load',()=>{
+      if(privacyTest || !enabled)return;
       for(const slot of slots){
         const ad=document.createElement('ins');
         ad.className='adsbygoogle';
