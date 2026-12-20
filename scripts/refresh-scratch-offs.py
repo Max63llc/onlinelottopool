@@ -4,6 +4,9 @@ import urllib.request
 import datetime
 import math
 import html
+import time
+import urllib.error
+import os
 
 STATES = "az ar ca ct fl ga il ks la md ma mi mn mo nj nm ny nc oh ok sc tx va wa dc".split()
 ROOT = pathlib.Path("scratch-offs/data")
@@ -15,11 +18,20 @@ def numeric(v):
 def refresh(code):
     url = f"https://www.smartscratcherapp.com/data/games/{code}.json"
     req = urllib.request.Request(url, headers={"User-Agent": "OnlineLottoPool daily public data cache"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        payload = response.read(5_000_001)
-        if len(payload) > 5_000_000:
-            raise ValueError("Snapshot exceeds size limit")
-        raw = json.loads(payload)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                payload = response.read(5_000_001)
+            break
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
+    if len(payload) > 5_000_000:
+        raise ValueError("Snapshot exceeds size limit")
+    raw = json.loads(payload)
     if raw.get("state") != code:
         raise ValueError("State mismatch")
     updated = raw["updated"]
@@ -66,5 +78,8 @@ if __name__ == "__main__":
             print(f"{code}: {exc}")
     if failures:
         print("Failed states:", ", ".join(failures))
-        if len(failures) == len(STATES):
+        missing = [code for code in STATES if not (ROOT / f'{code}.json').is_file()]
+        if missing:
+            print('Missing snapshots:', ', '.join(missing))
+        if missing or os.environ.get('GITHUB_EVENT_NAME') == 'pull_request' or len(failures) == len(STATES):
             raise SystemExit(1)
