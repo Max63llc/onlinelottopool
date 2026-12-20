@@ -447,6 +447,33 @@
   </header>
 
   <main>
+<section class="content-panel" id="scratchoff-tracker">
+<h2>Free Scratch-Off Pool Tracker</h2>
+<p>Record tickets purchased by your group, their cost and verified prizes. Use this worksheet alongside your signed pool agreement and participant payment records. No account or paid data feed is needed.</p>
+<style>
+#scratchoff-tracker label{display:block;margin:10px 0}
+#scratchoff-tracker input{width:100%;min-width:0;padding:8px;border:1px solid #64748b;border-radius:5px;background:#080e1c;color:#edf3fc;font:inherit}
+#scratchoff-tracker table{width:100%;border-collapse:collapse}
+#scratchoff-tracker th,#scratchoff-tracker td{padding:5px;text-align:left;border-bottom:1px solid #64748b}
+#scratchoff-tracker button{cursor:pointer;border:0;margin:8px 4px 8px 0}
+#scratchoff-tracker .tracker-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+@media print{body.tracker-print main> :not(#scratchoff-tracker){display:none!important}body.tracker-print #scratchoff-tracker{border:0;margin:0;padding:0}body.tracker-print #scratchoff-tracker button,body.tracker-print #scratchoff-tracker .tracker-help{display:none!important}body.tracker-print #scratchoff-tracker input{background:white;color:black;border:0;padding:2px}body.tracker-print #scratchoff-tracker tr{break-inside:avoid}}
+</style>
+<div class="tracker-fields"><label>Pool name<input id="st-name" maxlength="100"></label><label>Purchase date<input id="st-date" type="date"></label><label>Organizer<input id="st-organizer" maxlength="100"></label></div>
+<p class="tracker-help">Enter one ticket per row, or a batch of identical tickets. Enter total cost and total verified prize for that row. Leave unverified prizes blank.</p>
+<div style="overflow-x:auto"><table style="min-width:560px"><thead><tr><th scope="col">Game / ticket reference</th><th scope="col">Total cost ($)</th><th scope="col">Verified prize ($)</th><th scope="col">Status</th></tr></thead><tbody id="st-rows"></tbody></table></div>
+<button type="button" class="btn secondary" id="st-add">Add ticket row</button>
+<div class="tracker-fields"><label>Equal-share participants<input id="st-members" type="number" min="1" max="10000" step="1" value="1"></label></div>
+<p id="st-total" role="status" aria-live="polite"></p>
+<button type="button" class="btn" id="st-print">Print / Save as PDF</button>
+<p>Totals exclude unverified prizes and do not estimate taxes or withholding. Confirm prizes with the official lottery. Keep original tickets secure and agree in writing how prizes and any unused funds will be distributed. Set a spending limit and never chase losses.</p>
+</section>
+<script>
+(()=>{const rows=document.getElementById('st-rows'),members=document.getElementById('st-members'),total=document.getElementById('st-total');const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
+function update(){let cost=0,prize=0,pending=0,invalid=false;for(const row of rows.rows){const [ref,c,p,status]=row.querySelectorAll('input');if(!c.validity.valid||!p.validity.valid){invalid=true;continue}cost+=Math.round(Number(c.value)*100);prize+=Math.round(Number(p.value)*100);if((ref.value||c.value||status.value)&&p.value==='')pending++}const n=Number(members.value);if(invalid||!members.validity.valid||!Number.isInteger(n)||n<1){total.textContent='Enter valid nonnegative amounts and a whole participant count.';return}const share=Math.floor(prize/n),remainder=prize-share*n;total.textContent='Cost: '+money(cost)+' · Verified prizes: '+money(prize)+' · Net result before taxes: '+money(prize-cost)+' · Gross prize per equal share: '+money(share)+' · Rounding remainder: '+money(remainder)+' · Rows awaiting prize verification: '+pending;}
+function add(){if(rows.rows.length>=100)return;const row=rows.insertRow();for(const [label,type] of [['Game or ticket reference','text'],['Total cost','number'],['Verified prize','number'],['Status or notes','text']]){const input=document.createElement('input');input.type=type;input.setAttribute('aria-label',label+' row '+rows.rows.length);if(type==='number'){input.min='0';input.max='1000000000';input.step='0.01'}else input.maxLength=120;row.insertCell().append(input)}update()}
+for(let i=0;i<5;i++)add();rows.addEventListener('input',update);members.addEventListener('input',update);document.getElementById('st-add').onclick=add;document.getElementById('st-print').onclick=()=>{document.body.classList.add('tracker-print');try{window.print()}finally{document.body.classList.remove('tracker-print')}};})();
+</script>
 
     <h1>Free Printable Lottery Pool Forms</h1>
 
