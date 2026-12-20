@@ -16,7 +16,10 @@ def refresh(code):
     url = f"https://www.smartscratcherapp.com/data/games/{code}.json"
     req = urllib.request.Request(url, headers={"User-Agent": "OnlineLottoPool daily public data cache"})
     with urllib.request.urlopen(req, timeout=30) as response:
-        raw = json.loads(response.read(5_000_001))
+        payload = response.read(5_000_001)
+        if len(payload) > 5_000_000:
+            raise ValueError("Snapshot exceeds size limit")
+        raw = json.loads(payload)
     if raw.get("state") != code:
         raise ValueError("State mismatch")
     updated = raw["updated"]
@@ -41,14 +44,16 @@ def refresh(code):
         for p in game["prizes"]:
             if not all(numeric(p.get(k)) for k in ("amt", "left", "total")):
                 raise ValueError("Invalid prize")
-            if p["amt"] < 0 or not all(isinstance(p[k], int) for k in ("left", "total")) or not 0 <= p["left"] <= p["total"]:
+            if (p["amt"] < 0 and p["amt"] != -1) or not all(isinstance(p[k], int) for k in ("left", "total")) or not 0 <= p["left"] <= p["total"]:
                 raise ValueError("Invalid prize count")
             clean["prizes"].append({k:p[k] for k in ("amt", "left", "total")})
         games.append(clean)
     target = ROOT / f"{code}.json"
     if target.exists() and json.loads(target.read_text())["updated"] > updated:
         raise ValueError("Older snapshot")
-    target.write_text(json.dumps({"state":code,"updated":updated,"games":games}, ensure_ascii=False, allow_nan=False, separators=(",",":"))+"\n", encoding="utf-8")
+    temporary = target.with_suffix(".tmp")
+    temporary.write_text(json.dumps({"state":code,"updated":updated,"games":games}, ensure_ascii=False, allow_nan=False, separators=(",",":"))+"\n", encoding="utf-8")
+    temporary.replace(target)
 
 if __name__ == "__main__":
     failures = []
