@@ -320,4 +320,4 @@ const $=id=>document.getElementById(id);const states='Alabama|Alaska|Arizona|Ark
     });
 })();
 </script>
-</body></html>
+<script>(()=>{const tool="jackpot_calculator",actions={};function send(action){try{if(location.hostname!=='www.onlinelottopool.com'||localStorage.getItem('olp-analytics-consent-v1')!=='yes'||window['ga-disable-G-R1G10EDPL0']||typeof window.gtag!=='function')return;window.gtag('event','lottery_tool_action',{tool_name:tool,tool_action:action,page_location:location.origin+location.pathname});}catch{}}document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!el||!el.closest('main')||el.disabled)return;if(Object.prototype.hasOwnProperty.call(actions,el.id)){send(actions[el.id]);return}if(el.matches('a[href]')&&/\.pdf$/i.test(new URL(el.href,location.href).pathname)&&new URL(el.href,location.href).origin===location.origin)send('pdf_download_click');else if(el.matches('button')&&el.getAttribute('onclick')==='window.print()')send('print_request');},true);document.addEventListener('submit',e=>{if(e.target.closest('main'))send('submit_attempt')},true);})();</script></body></html>
