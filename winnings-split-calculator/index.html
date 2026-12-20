@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Lottery Prize Split Calculator – Equal &amp; Unequal Shares | Online Lotto Pool</title>
+
+  <meta name="description" content="Divide a known lottery prize among up to 100 participants using equal or weighted ownership shares and printable results." />
+
+  <link rel="canonical" href="https://www.onlinelottopool.com/winnings-split-calculator/" />
+  <link rel="icon" href="/favicon.ico" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lottery Prize Split Calculator","url":"https://www.onlinelottopool.com/winnings-split-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080e1c;
+      color: #edf3fc;
+      font: 16px system-ui, sans-serif;
+    }
+
+    header.site-header {
+      display: block;
+      padding: 20px 18px;
+      border-bottom: 1px solid #29354a;
+    }
+
+    .site-header .site-nav {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-header .site-brand {
+      font-size: 23px;
+      font-weight: 750;
+      color: #edf3fc;
+      text-decoration: none;
+    }
+
+    .site-brand span {
+      color: #34d399;
+    }
+
+    .site-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .site-header .site-links a {
+      color: #edf3fc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .site-header .site-links a.active,
+    .site-header .site-links a:hover {
+      color: #34d399;
+    }
+
+    .site-header .site-links a.active {
+      font-weight: 700;
+    }
+
+    a {
+      color: #71e4bb;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #34d399;
+      outline-offset: 4px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 24px 18px 60px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #aebbd0;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+    }
+
+    article {
+      background: #121d30;
+      border: 1px solid #2b394e;
+      border-radius: 14px;
+      padding: 36px;
+    }
+
+    .category {
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 12px 0 20px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin: 0 0 12px;
+    }
+
+    p, li {
+      color: #aebbd0;
+      line-height: 1.75;
+    }
+
+    strong {
+      color: #edf3fc;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    article section {
+      margin-top: 32px;
+    }
+
+    .disclaimer {
+      font-size: 13px;
+      color: #aebbd0;
+    }
+
+    .cta {
+      margin-top: 36px;
+      padding: 26px;
+      border: 1px solid #34d399;
+      border-radius: 14px;
+      background: #0a1322;
+    }
+
+    .cta h2 {
+      color: #34d399;
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: #34d399;
+      color: #05251b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .button.secondary {
+      background: #25344b;
+      color: #edf3fc;
+    }
+
+    .button:hover {
+      filter: brightness(1.1);
+    }
+
+    .related {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #2b394e;
+    }
+
+    footer.site {
+      text-align: center;
+      color: #aebbd0;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      article {
+        padding: 20px;
+      }
+
+      .cta {
+        padding: 18px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .cta-links {
+        flex-direction: column;
+      }
+
+      .button {
+        text-align: center;
+      }
+    }
+  </style>
+<style>.olp-footer{border-top:1px solid #29354a;background:#0a1322}.olp-footer-inner{max-width:1000px;margin:auto;padding:18px}.olp-brand{font-size:24px;font-weight:750;color:#edf3fc;text-decoration:none}.olp-brand span{color:#34d399}.olp-footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:650px;margin:24px auto;text-align:left}.olp-footer-grid a{display:block;margin:10px 0;text-decoration:none}.olp-footer h3{color:#edf3fc;font-size:16px}.olp-footer p{font-size:14px}.olp-small{background:#25344b;color:#edf3fc;font-size:13px;padding:9px 12px}.olp-consent{position:fixed;bottom:16px;left:16px;right:16px;max-width:650px;margin:auto;background:#121d30;border:1px solid #3b4b63;border-radius:12px;padding:18px;z-index:1000;box-shadow:0 8px 32px #0008}.olp-consent h3{margin:0}.olp-consent p{font-size:14px;margin:8px 0 14px}.olp-choices{display:flex;gap:10px;flex-wrap:wrap}.olp-choices button{background:#25344b;color:#edf3fc;font-size:14px}.olp-choices button:focus-visible,.olp-small:focus-visible{outline:2px solid #34d399;outline-offset:3px}@media(max-width:480px){.olp-footer-grid{gap:12px}.olp-footer-grid a{font-size:14px}}@media print{.olp-footer,.olp-consent{display:none!important}}</style>
+<style>.olp-footer a:not(.olp-brand){color:#34d399}.olp-footer button,.olp-consent button{font:inherit;font-size:14px;border:1px solid #526078;border-radius:8px;padding:10px 14px;cursor:pointer}.olp-consent[hidden]{display:none!important}</style>
+<script>
+// Version 3: advertising integration staged; do not enable until privacy and licensing checks are complete.
+(()=>{const enabled=false; if(!enabled || location.hostname!=='www.onlinelottopool.com')return;
+const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anonymous';tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6141688075549025';document.head.append(tag);})();
+</script>
+<style>.worked-guide table{width:100%;border-collapse:collapse;font-size:14px}.worked-guide th,.worked-guide td{padding:10px;border:1px solid #52627a;text-align:left;overflow-wrap:anywhere}.worked-guide blockquote{border-left:3px solid #34d399;margin:16px 0;padding:12px;background:#121d30}</style></head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+
+      <a class="site-brand" href="/">
+        <span>Online</span> Lotto Pool
+      </a>
+
+      <div class="site-links">
+        <a href="/">Home</a>
+        <a href="/calculator/">Lotto Pool Calculator</a>
+        <a href="/printables/">Free Lotto Pool Forms</a>
+        <a href="/lottery-number-generator/">Lotto Number Generator</a>
+        <a href="/blog/" class="active">Blog</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main><h1>Lottery Prize Split Calculator</h1><section id="split-tool" style="background:#121d30;border:1px solid #34445a;border-radius:12px;padding:20px;margin:24px 0">
+<h2>Lottery winnings split calculator</h2>
+<p>Divide an actual or hypothetical distributable prize equally or by agreed ownership weights. For unequal shares, enter the number of shares owned by each participant (for example, 1, 2 and 1 represents 25%, 50% and 25%).</p>
+<style>#split-tool label{display:block;margin:12px 0}#split-tool input,#split-tool select{display:block;width:100%;padding:9px;background:#080e1c;color:#edf3fc;border:1px solid #64748b;border-radius:6px;font:inherit}#split-tool button{background:#34d399;color:#08251d;border:0;border-radius:6px;padding:12px;font-weight:700;cursor:pointer;margin:8px 4px 8px 0}#split-tool table{width:100%;border-collapse:collapse}#split-tool th,#split-tool td{padding:8px;border-bottom:1px solid #64748b;text-align:left}#split-tool .split-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}@media print{body.split-print header,body.split-print footer,body.split-print main>*:not(#split-tool),body.split-print #split-tool form,body.split-print #split-print,body.split-print .olp-consent{display:none!important}body.split-print #split-tool{background:white;color:black;border:0;padding:0}body.split-print #split-tool *{color:black!important}}</style>
+<form id="split-form"><div class="split-grid"><label>Gross prize ($)<input name="gross" type="number" min="0" max="10000000000" step="0.01" required value="1000"></label><label>Withholding and agreed deductions ($)<input name="deductions" type="number" min="0" max="10000000000" step="0.01" required value="0"></label><label>Distribution method<select name="method"><option value="equal">Equal shares</option><option value="weighted">Unequal ownership shares</option></select></label><label>Participants<input name="count" type="number" min="1" max="100" step="1" required value="5"></label></div>
+<div id="split-weights" hidden></div><button type="submit">Calculate distribution</button></form>
+<p id="split-summary" role="status" aria-live="polite"></p><div style="overflow-x:auto"><table id="split-results" hidden><thead><tr><th>Participant</th><th>Ownership</th><th>Distribution</th></tr></thead><tbody></tbody></table></div><button type="button" id="split-print" hidden>Print / Save as PDF</button>
+<p>Amounts are rounded to cents using the largest-remainder method, with ties resolved by participant order. This tool does not calculate tax liability. Confirm ownership, deductions, withholding and claim procedures before distributing actual winnings. No ticket purchases or payments are processed.</p>
+</section>
+<script>
+(()=>{const f=document.getElementById('split-form'),w=document.getElementById('split-weights'),t=document.getElementById('split-results'),s=document.getElementById('split-summary'),p=document.getElementById('split-print'),m=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
+function clear(){t.hidden=true;p.hidden=true;s.textContent=''}
+function weights(){const n=Number(f.elements.count.value),old=Array.from(w.querySelectorAll('input'),x=>x.value);w.replaceChildren();w.hidden=f.elements.method.value!=='weighted';if(w.hidden||!Number.isInteger(n)||n<1||n>100)return;for(let i=0;i<n;i++){const l=document.createElement('label'),x=document.createElement('input');l.textContent='Participant '+(i+1)+' ownership shares';x.type='number';x.min='1';x.max='100000';x.step='1';x.required=true;x.value=old[i]||'1';l.append(x);w.append(l)}}
+f.elements.count.addEventListener('change',weights);f.elements.method.addEventListener('change',weights);f.addEventListener('input',clear);
+f.addEventListener('submit',e=>{e.preventDefault();clear();const n=Number(f.elements.count.value),gross=Math.round(Number(f.elements.gross.value)*100),ded=Math.round(Number(f.elements.deductions.value)*100);if(!Number.isInteger(n)||n<1||n>100||ded>gross){s.textContent='Deductions cannot exceed the gross prize. Enter valid amounts and participant count.';return}const a=f.elements.method.value==='equal'?Array(n).fill(1):Array.from(w.querySelectorAll('input'),x=>Number(x.value));if(a.length!==n||a.some(x=>!Number.isInteger(x)||x<1||x>100000)){s.textContent='Enter valid whole ownership shares.';return}const sum=a.reduce((x,y)=>x+y,0),net=gross-ded,den=BigInt(sum),r=a.map((x,i)=>{const num=BigInt(net)*BigInt(x);return{i,amount:Number(num/den),rem:num%den,weight:x}});let left=net-r.reduce((x,y)=>x+y.amount,0);const sorted=[...r].sort((a,b)=>a.rem===b.rem?a.i-b.i:a.rem>b.rem?-1:1);for(let i=0;i<left;i++)sorted[i].amount++;const body=t.tBodies[0];body.replaceChildren();for(const x of r){const row=body.insertRow();for(const value of ['Participant '+(x.i+1),(100*x.weight/sum).toFixed(4)+'%',m(x.amount)])row.insertCell().textContent=value}s.textContent='Gross prize: '+m(gross)+' · Deductions: '+m(ded)+' · Total distributed: '+m(net);t.hidden=false;p.hidden=false});
+p.onclick=()=>{document.body.classList.add('split-print');try{window.print()}finally{document.body.classList.remove('split-print')}};})();
+</script><section><h2>How to divide a prize</h2><p>For example, a $1,000 distributable prize shared by three people with ownership weights of 1, 2 and 1 yields $250, $500 and $250. Agree on ownership before purchasing tickets. For equal shares, select equal distribution.</p><p><a href="/calculator/">Jackpot Calculator</a> · <a href="/blog/how-to-split-lottery-winnings/">Guide to splitting winnings</a> · <a href="/printables/">Pool forms</a></p></section></main>
+
+  <footer class="site olp-footer no-print"><div class="olp-footer-inner"><a class="olp-brand" href="/"><span>Online</span> Lotto Pool</a><p>Free tools to organize lottery pools, calculate potential winnings and prepare printable agreements.</p><section aria-label="Follow Online Lotto Pool" style="margin:20px auto;text-align:center"><h3 style="color:#edf3fc;font-size:16px">Follow Online Lotto Pool</h3><div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px"><a href="https://www.facebook.com/share/1A4fxEjtcK/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #3b4b63;border-radius:8px;padding:9px 15px;color:#edf3fc;text-decoration:none;font-weight:600;font-size:14px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill='#1877f2' d='M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.7-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z'/></svg>Facebook</a><a href="https://www.instagram.com/onlinelottopool/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #3b4b63;border-radius:8px;padding:9px 15px;color:#edf3fc;text-decoration:none;font-weight:600;font-size:14px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><g fill='none' stroke='#f472b6' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='1'/></g></svg>Instagram</a></div></section><div class="olp-footer-grid"><section><h3>Quick Links</h3><a href="/">Home</a><a href="/calculator/">Lotto Pool Calculator</a><a href="/printables/">Free Lotto Pool Forms</a><a href="/lottery-number-generator/">Lotto Number Generator</a><a href="/blog/">Blog</a></section><section><h3>Information &amp; Support</h3><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-use/">Terms of Use</a><a href="/responsible-play/">Responsible Play</a></section></div><p>Independent resource. Not affiliated with any official lottery. No ticket sales or pool payments handled.</p><p>© 2026 Online Lotto Pool. All rights reserved.</p><button type="button" class="olp-small" id="olp-settings">Cookie Settings</button> <button type="button" class="olp-small" id="olp-top">Back to Top ↑</button></div></footer>
+<section id="olp-consent" class="olp-consent no-print" aria-label="Cookie preferences" hidden><h3>Your privacy choices</h3><p>We use optional Google Analytics to understand website traffic. You can accept or decline analytics cookies. The lottery tools work either way. <a href="/privacy-policy/">Privacy Policy</a></p><div class="olp-choices"><button type="button" id="olp-accept">Accept analytics</button><button type="button" id="olp-decline">Decline analytics</button></div></section>
+<script>
+(()=>{const id='G-R1G10EDPL0',key='olp-analytics-consent-v1',banner=document.getElementById('olp-consent');let loaded=false;function read(){try{return localStorage.getItem(key)}catch{return null}}function save(v){try{localStorage.setItem(key,v)}catch{}}function start(){if(loaded||location.hostname!=='www.onlinelottopool.com')return;loaded=true;window['ga-disable-'+id]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag)}function stop(){window['ga-disable-'+id]=true;for(const item of document.cookie.split(';')){const name=item.split('=')[0].trim();if(name==='_ga'||name.startsWith('_ga_'))for(const domain of ['', '; Domain='+location.hostname,'; Domain=.onlinelottopool.com'])document.cookie=name+'=; Max-Age=0; Path=/'+domain}}function choose(v){save(v);banner.hidden=true;if(v==='yes'){window['ga-disable-'+id]=false;start()}else stop()}document.getElementById('olp-accept').onclick=()=>choose('yes');document.getElementById('olp-decline').onclick=()=>choose('no');document.getElementById('olp-settings').onclick=()=>{banner.hidden=false;document.getElementById('olp-accept').focus()};document.getElementById('olp-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});if(read()==='yes')start();else if(read()!=='no')banner.hidden=false;})();
+</script>
+
+</body>
+</html>
