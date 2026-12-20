@@ -2,6 +2,7 @@ name: Scratch-off data refresh
 on:
   pull_request:
     paths:
+      - 'scripts/test-scratch-offs.cjs'
       - 'scripts/refresh-scratch-offs.py'
       - '.github/workflows/scratch-off-data.yml'
       - 'scratch-offs/**'
@@ -23,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test scratch-off rating and interface contracts
+        run: node --test scripts/test-scratch-offs.cjs
       - name: Refresh public data
         run: python3 scripts/refresh-scratch-offs.py
       - name: Upload validation snapshots
