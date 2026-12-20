@@ -5,6 +5,11 @@ on:
       - 'scripts/refresh-scratch-offs.py'
       - '.github/workflows/scratch-off-data.yml'
       - 'scratch-offs/**'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh-scratch-offs.py'
+      - '.github/workflows/scratch-off-data.yml'
   workflow_dispatch:
   schedule:
     - cron: '30 16 * * *'
