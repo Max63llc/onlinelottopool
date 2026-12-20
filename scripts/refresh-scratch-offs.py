@@ -3,6 +3,7 @@ import pathlib
 import urllib.request
 import datetime
 import math
+import html
 
 STATES = "az ar ca ct fl ga il ks la md ma mi mn mo nj nm ny nc oh ok sc tx va wa dc".split()
 ROOT = pathlib.Path("scratch-offs/data")
@@ -16,20 +17,31 @@ def refresh(code):
     req = urllib.request.Request(url, headers={"User-Agent": "OnlineLottoPool daily public data cache"})
     with urllib.request.urlopen(req, timeout=30) as response:
         raw = json.loads(response.read(5_000_001))
+    if raw.get("state") != code:
+        raise ValueError("State mismatch")
     updated = raw["updated"]
     datetime.date.fromisoformat(updated)
     if not isinstance(raw["games"], list) or not raw["games"]:
         raise ValueError("Missing games")
     games = []
+    seen = set()
     for game in raw["games"]:
         if not isinstance(game.get("name"), str) or not numeric(game.get("cost")):
             raise ValueError("Invalid game")
         clean = {k: game[k] for k in ("n", "name", "cost", "odds", "ended_shipping") if k in game}
+        clean["name"] = html.unescape(clean["name"])
+        number = str(clean["n"])
+        if not number or number in seen or clean["cost"] <= 0:
+            raise ValueError("Invalid or duplicate game number or price")
+        seen.add(number)
+        clean["n"] = number
+        if not isinstance(game.get("prizes"), list) or not game["prizes"]:
+            raise ValueError("Missing prize tiers")
         clean["prizes"] = []
         for p in game["prizes"]:
             if not all(numeric(p.get(k)) for k in ("amt", "left", "total")):
                 raise ValueError("Invalid prize")
-            if not 0 <= p["left"] <= p["total"]:
+            if p["amt"] < 0 or not all(isinstance(p[k], int) for k in ("left", "total")) or not 0 <= p["left"] <= p["total"]:
                 raise ValueError("Invalid prize count")
             clean["prizes"].append({k:p[k] for k in ("amt", "left", "total")})
         games.append(clean)
