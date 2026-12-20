@@ -1,0 +1,23 @@
+name: Scratch-off data refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 16 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: scratch-off-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh public data
+        run: python3 scripts/refresh-scratch-offs.py
+      - name: Commit changed snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scratch-offs/data
+          git diff --cached --quiet || (git commit -m "Refresh scratch-off data snapshots" && git push)
