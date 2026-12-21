@@ -10,3 +10,35 @@ test('top prize percentage and missing data',()=>{assert.equal(ctx.percent(game(
 test('controls and event wiring',()=>{for(const id of ['state','query','price','sort','rating','games','official','source','load','olp-settings'])assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);assert.ok(html.includes("$('rating').onchange=render"));assert.ok(html.includes("filter_availability"));assert.ok(html.includes("matchesRating(g,$('rating').value)"));});
 
 test('minimum rating filter',()=>{assert.equal(ctx.matchesRating(game(10),'2'),true);assert.equal(ctx.matchesRating(game(1),'2'),false);assert.equal(ctx.matchesRating(game(0),'0'),true);assert.equal(ctx.matchesRating(game(2),'0'),false);assert.equal(ctx.matchesRating({prizes:[]},'1'),false);});
+
+test('comparison selection, removal and clear controls',()=>{
+ const nodes=new Map();
+ function node(){return {children:[],hidden:true,disabled:false,append(n){this.children.push(n)},replaceChildren(){this.children=[]},setAttribute(){},querySelectorAll(){return []},focus(){},scrollIntoView(){}}}
+ const $=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
+ const sandbox=vm.createContext({$,money:n=>String(n),el:(tag,value,parent)=>{const n=node();n.textContent=value;parent.append(n);return n}});
+ vm.runInContext(html.slice(html.indexOf('function topPrize('),html.indexOf('function render(')),sandbox);
+ const run=s=>vm.runInContext(s,sandbox);
+ run('selected.set("1",{n:1,name:"One",cost:5,prizes:[]});updateComparison()');
+ assert.equal($('compare-count').textContent,'1 of 3 tickets selected');
+ assert.equal($('compare-open').disabled,true);
+ run('selected.set("2",{n:2,name:"Two",cost:10,prizes:[]});updateComparison()');
+ assert.equal($('compare-open').disabled,false);
+ $('compare-open').onclick();
+ assert.equal($('comparison').hidden,false);
+ run('selected.set("3",{n:3,name:"Three",cost:20,prizes:[]});updateComparison()');
+ assert.equal($('compare-count').textContent,'3 of 3 tickets selected');
+ const table=$('compare-table').children[0],body=table.children[1],last=body.children.at(-1);
+ last.children[1].children[0].onclick();
+ assert.equal($('compare-count').textContent,'2 of 3 tickets selected');
+ $('compare-clear').onclick();
+ assert.equal($('comparison').hidden,true);
+ assert.equal($('compare-bar').hidden,true);
+});
+test('comparison wiring and attribution contracts',()=>{
+ for(const id of ['comparison','compare-table','compare-bar','compare-count','compare-open','compare-clear'])assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);
+ assert.ok(html.includes('selected.size<3'));
+ assert.ok(html.includes('check.disabled=!check.checked&&selected.size>=3'));
+ assert.ok(html.includes('check.checked=selected.has(check.value)'));
+ assert.ok(html.includes('if(loadedState!==code){selected.clear()'));
+ assert.ok(html.includes('href="https://smartscratcherapp.com">Data from SmartScratcher'));
+});
