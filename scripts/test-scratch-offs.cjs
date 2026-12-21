@@ -1,7 +1,7 @@
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
 const html=fs.readFileSync('scratch-offs/index.html','utf8');
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-const source=html.slice(html.indexOf('function topPrize('),html.indexOf('function render('));
+const source=html.slice(html.indexOf('function topPrize('),html.indexOf('const selected=new Map();'));
 const ctx=vm.createContext({});vm.runInContext(source,ctx);
 const game=(left,total=20)=>({prizes:[{amt:5,left:100,total:200},{amt:100000,left,total}]});
 test('inline scripts parse',()=>{assert.ok(scripts.length>=3);for(const s of scripts)new vm.Script(s)});
