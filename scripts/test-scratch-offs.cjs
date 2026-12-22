@@ -42,3 +42,5 @@ test('comparison wiring and attribution contracts',()=>{
  assert.ok(html.includes('if(loadedState!==code){selected.clear()'));
  assert.ok(html.includes('href="https://smartscratcherapp.com">Data from SmartScratcher'));
 });
+
+test('snapshot freshness uses UTC calendar dates and validates dates',()=>{const now=Date.parse('2026-12-22T01:00:00Z');for(const date of ['2026-12-22','2026-12-21'])assert.equal(ctx.snapshotFreshness(date,now).kind,'recent');const stale=ctx.snapshotFreshness('2026-12-20',now);assert.equal(stale.kind,'stale');assert.match(stale.text,/2 days ago/);for(const date of ['2026-12-23','2026-02-30','bad','',null])assert.equal(ctx.snapshotFreshness(date,now).kind,'unknown');assert.equal(ctx.snapshotFreshness('2026-12-20',NaN).kind,'unknown');});
