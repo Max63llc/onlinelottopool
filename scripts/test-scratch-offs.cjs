@@ -77,3 +77,14 @@ test('filters are restored before load and reset without switching state',()=>{
  nodes.get('query').value='test';vm.runInContext('resetFilters()',sandbox);assert.equal(nodes.get('state').value,'tx');assert.equal(nodes.get('query').value,'');assert.deepEqual(saved,{state:'tx',price:'',rating:'',sort:''});assert.equal(renderCount,1);
  assert.ok(html.includes('restoreFilters();load();'));assert.ok(html.includes("o.value===desiredPrice"));assert.ok(html.includes('id="reset-filters"'));
 });
+
+test('filter labels are independent, comparison has distinguishable controls and keyboard scroll',()=>{
+ const filters=html.match(/<div class="filters">([\s\S]*?)<\/div>/)[1];
+ const labels=[...filters.matchAll(/<label>([\s\S]*?)<\/label>/g)].map(m=>m[1]);
+ assert.equal(labels.length,5);for(const label of labels)assert.ok(!label.includes('<label>'));
+ assert.match(labels[3],/^Sort games<select id="sort">/);assert.match(labels[4],/^Top prize availability<select id="rating">/);
+ assert.match(html,/id="compare-table" role="region" aria-label="Side-by-side ticket statistics" tabindex="0"/);
+ assert.ok(html.includes("check.setAttribute('aria-label','Compare '+g.name+' (game #'+g.n+')')"));
+ assert.ok(html.includes('b.setAttribute("aria-label","Remove "+g.name+" (game #"+g.n+")")'));
+ assert.ok(html.includes("games.length===1?' game listed':' games listed'"));
+});
