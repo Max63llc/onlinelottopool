@@ -32,6 +32,16 @@ def refresh(code):
     if len(payload) > 5_000_000:
         raise ValueError("Snapshot exceeds size limit")
     raw = json.loads(payload)
+    snapshot = normalize_snapshot(raw, code)
+    updated = snapshot['updated']
+    target = ROOT / f"{code}.json"
+    if target.exists() and json.loads(target.read_text())["updated"] > updated:
+        raise ValueError("Older snapshot")
+    temporary = target.with_suffix(".tmp")
+    temporary.write_text(json.dumps(snapshot, ensure_ascii=False, allow_nan=False, separators=(",",":"))+"\n", encoding="utf-8")
+    temporary.replace(target)
+
+def normalize_snapshot(raw, code):
     if raw.get("state") != code:
         raise ValueError("State mismatch")
     updated = raw["updated"]
@@ -60,18 +70,25 @@ def refresh(code):
                 raise ValueError("Invalid prize count")
             clean["prizes"].append({k:p[k] for k in ("amt", "left", "total")})
         games.append(clean)
+    return {"state": code, "updated": updated, "games": games}
+
+def validate_cache(code):
     target = ROOT / f"{code}.json"
-    if target.exists() and json.loads(target.read_text())["updated"] > updated:
-        raise ValueError("Older snapshot")
-    temporary = target.with_suffix(".tmp")
-    temporary.write_text(json.dumps({"state":code,"updated":updated,"games":games}, ensure_ascii=False, allow_nan=False, separators=(",",":"))+"\n", encoding="utf-8")
-    temporary.replace(target)
+    normalize_snapshot(json.loads(target.read_text(encoding="utf-8")), code)
 
 if __name__ == "__main__":
+    # Development checks must not fetch from the data provider.
+    # Scheduled runs refresh daily; manual runs are reserved for recovery.
+    offline = os.environ.get("GITHUB_EVENT_NAME") in ("pull_request", "push")
+    if offline:
+        print("Validating existing local snapshots (no network requests)")
     failures = []
     for code in STATES:
         try:
-            refresh(code)
+            if offline:
+                validate_cache(code)
+            else:
+                refresh(code)
             print(f"{code}: OK")
         except Exception as exc:
             failures.append(code)
@@ -81,5 +98,5 @@ if __name__ == "__main__":
         missing = [code for code in STATES if not (ROOT / f'{code}.json').is_file()]
         if missing:
             print('Missing snapshots:', ', '.join(missing))
-        if missing or os.environ.get('GITHUB_EVENT_NAME') == 'pull_request' or len(failures) == len(STATES):
+        if missing or offline or len(failures) == len(STATES):
             raise SystemExit(1)
