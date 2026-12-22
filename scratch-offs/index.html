@@ -25,12 +25,120 @@ function snapshotFreshness(updated,now=Date.now()){
  return {kind:'recent',text:'Data as of '+updated+' (not live).'};
 }
 function setSnapshotStatus(text,kind=''){const status=$('status');status.textContent=text;status.dataset.freshness=kind;}
+// State and Florida game paths verified from the provider's public directory on 2026-12-22.
+const smartStatePaths={"az":"arizona","ar":"arkansas","ca":"california","ct":"connecticut","fl":"florida","ga":"georgia","il":"illinois","ks":"kansas","la":"louisiana","md":"maryland","ma":"massachusetts","mi":"michigan","mn":"minnesota","mo":"missouri","nj":"new-jersey","nm":"new-mexico","ny":"new-york","nc":"north-carolina","oh":"ohio","ok":"oklahoma","sc":"south-carolina","tx":"texas","va":"virginia","wa":"washington","dc":"washington-dc"};
+const smartFloridaGames={
+ "1497": "1497-triple-crossword",
+ "1518": "1518-the-price-is-right",
+ "1524": "1524-lucky-numbers",
+ "1526": "1526-2-gold-rush-doubler",
+ "1527": "1527-5-gold-rush-doubler",
+ "1539": "1539-5m-crossword-cash",
+ "1543": "1543-5mm-triple-match",
+ "1552": "1552-20x-the-cash",
+ "1553": "1553-50x-the-cash",
+ "1554": "1554-100x-the-cash",
+ "1555": "1555-500x-the-cash",
+ "1557": "1557-bonus-letter-crossword",
+ "1562": "1562-gold-rush-legacy",
+ "1566": "1566-2-monopoly-trade-secret-vault",
+ "1567": "1567-5-monopoly-trade-secret-vault",
+ "1568": "1568-10-monopoly-trade-secret-vault",
+ "1569": "1569-20-monopoly-trade-secret-vault",
+ "1575": "1575-5000-holiday-blowout",
+ "1581": "1581-platinum-mine-9x",
+ "1582": "1582-ultimate-vip-cashword",
+ "1583": "1583-10k-gold-rush-multiplier",
+ "1584": "1584-100k-gold-rush-multiplier",
+ "1586": "1586-2mm-gold-rush-multiplier",
+ "1587": "1587-quick-100s",
+ "1588": "1588-5-times-lucky",
+ "1590": "1590-25mm-gold-rush-multiplier",
+ "1591": "1591-add-it-up",
+ "1593": "1593-money-match",
+ "1594": "1594-5000000-cah-money",
+ "1596": "1596-guy-harvey-1m-florida-big-bills",
+ "1597": "1597-scorching-hot-7s",
+ "1598": "1598-500-a-week-for-life",
+ "1599": "1599-1000-a-week-for-life",
+ "1600": "1600-2500-a-week-for-life",
+ "1601": "1601-5000-a-week-for-life",
+ "1602": "1602-10000-a-week-for-life",
+ "1604": "1604-500000-cash-blowout",
+ "1605": "1605-150000-crossword-bonus",
+ "1606": "1606-break-the-bank",
+ "1607": "1607-50-100-500-blowout",
+ "1608": "1608-15mm-diamond-spectacular",
+ "1609": "1609-10000-holiday-cah",
+ "1611": "1611-250000-holiday-cah",
+ "1612": "1612-500000-holiday-cah",
+ "1613": "1613-1000000-holiday-cah",
+ "1614": "1614-win-it-all",
+ "1615": "1615-happy-new-year-2026",
+ "1616": "1616-loteria",
+ "1617": "1617-bonus-box-bingo",
+ "1618": "1618-double-diamond-cashword",
+ "1619": "1619-10x-the-cash",
+ "1620": "1620-20x-the-cash",
+ "1621": "1621-50x-the-cash",
+ "1622": "1622-100x-the-cash",
+ "1623": "1623-200x-the-cash",
+ "1624": "1624-fast-50-s",
+ "1625": "1625-lucky-clovers",
+ "1626": "1626-bonus-blowout",
+ "1627": "1627-500x-the-cash",
+ "1628": "1628-silver-gold-crossword",
+ "1629": "1629-precious-metals-gold-multiplie",
+ "1630": "1630-2000000-fortune",
+ "1631": "1631-red-white-blue-cash",
+ "1632": "1632-gold-mine",
+ "1633": "1633-1000000-cash-stacks",
+ "1634": "1634-mega-7-s",
+ "1635": "1635-america-250-florida",
+ "1636": "1636-lucky-bucks",
+ "1637": "1637-big-bucks",
+ "1638": "1638-giant-bucks",
+ "1639": "1639-jumbo-bucks",
+ "1640": "1640-mega-bucks",
+ "1641": "1641-power-20x",
+ "1642": "1642-500000-cash-blitz",
+ "1643": "1643-wild-9s",
+ "1644": "1644-money-roll",
+ "1645": "1645-black-pearls",
+ "1646": "1646-2000000-spectacular",
+ "1647": "1647-15000000-platinum-payout",
+ "1648": "1648-holiday-bonus-10x",
+ "1649": "1649-holiday-bonus-20x",
+ "1650": "1650-holiday-bonus-50x",
+ "1651": "1651-holiday-bonus-100x",
+ "1652": "1652-holiday-bonus-200x",
+ "1653": "1653-happy-new-year-2027",
+ "1654": "1654-hot-7s",
+ "1655": "1655-50-100-or-500",
+ "5027": "5027-20x-the-cash",
+ "5048": "5048-florida-300x-the-cash",
+ "5055": "5055-emerald-mine-9x",
+ "5056": "5056-jeopardy",
+ "5057": "5057-easy-money",
+ "5058": "5058-millionaire-maker",
+ "5059": "5059-the-cash-wheel",
+ "5060": "5060-find-the-7s",
+ "5063": "5063-cah-in-hand",
+ "7028": "7028-the-perfect-gift"
+};
+function smartScratcherLink(state,number){
+ if(!Object.hasOwn(smartStatePaths,state))return null;
+ const base='https://www.smartscratcherapp.com/scratchers/'+smartStatePaths[state]+'/';
+ const individual=state==='fl'&&Object.hasOwn(smartFloridaGames,String(number));
+ return {href:individual?base+smartFloridaGames[String(number)]+'/':base,individual};
+}
+function addSmartLink(parent,state,number){const page=smartScratcherLink(state,number);if(!page)return;const link=el('a',page.individual?'Game details on SmartScratcher':'View state games on SmartScratcher',parent);link.href=page.href;link.target='_blank';link.rel='noopener noreferrer';return link;}
 const selected=new Map();
 function gameKey(g){return String(g.n);}
 function updateComparison(){const items=[...selected.values()];$("compare-bar").hidden=!items.length;$("compare-count").textContent=items.length+" of 3 tickets selected";$("compare-open").disabled=items.length<2;for(const input of $("games").querySelectorAll(".compare-choice input")){input.checked=selected.has(input.value);input.disabled=!input.checked&&items.length>=3;}if(items.length<2)$("comparison").hidden=true;const root=$("compare-table");root.replaceChildren();if(items.length<2)return;const t=el("table","",root),head=el("thead","",t),h=el("tr","",head);el("th","Statistic",h).scope="col";for(const g of items)el("th",g.name+" (#"+g.n+")",h).scope="col";const body=el("tbody","",t);const count=n=>Number.isFinite(n)?String(n):"Unavailable";for(const [label,fn] of [["Ticket price",g=>money(g.cost)],["Top prize",g=>money(topPrize(g)?.amt)],["Unclaimed top prizes",g=>count(topPrize(g)?.left)],["Original top prizes",g=>count(topPrize(g)?.total)],["Top prize percentage",g=>percent(g)===null?"Unavailable":percent(g).toFixed(1)+"%"],["Availability rating",g=>rating(g)<0?"Unavailable":rating(g)+" / 5"],["Original overall odds",g=>Number.isFinite(g.odds)&&g.odds>0?"1 in "+g.odds:"Unavailable"],["Shipping ended",g=>g.ended_shipping||"Not reported"]]){const row=el("tr","",body);el("th",label,row).scope="row";for(const g of items)el("td",fn(g),row);}const row=el("tr","",body);el("th","Selection",row).scope="row";for(const g of items){const cell=el("td","",row),b=el("button","Remove",cell);b.type="button";b.setAttribute("aria-label","Remove "+g.name);b.onclick=()=>{selected.delete(gameKey(g));updateComparison();};}}
 $("compare-open").onclick=()=>{$("comparison").hidden=false;updateComparison();$("comparison").focus();$("comparison").scrollIntoView({block:"start"});};$("compare-clear").onclick=()=>{selected.clear();updateComparison();};
-function render(){const root=$('games');root.replaceChildren();if(!data)return;const q=$('query').value.trim().toLowerCase(),price=$('price').value;const games=data.games.filter(g=>String(g.name+' '+g.n).toLowerCase().includes(q)&&(!price||Number(price)===g.cost)&&(!$('rating').value||matchesRating(g,$('rating').value)));const sort=$('sort').value;if(sort==='price')games.sort((a,b)=>a.cost-b.cost);if(sort==='odds')games.sort((a,b)=>(a.odds>0?a.odds:Infinity)-(b.odds>0?b.odds:Infinity));if(sort==='top')games.sort((a,b)=>(topPrize(b)?.amt||0)-(topPrize(a)?.amt||0));if(sort==='rating')games.sort((a,b)=>rating(b)-rating(a));if(sort==='percent')games.sort((a,b)=>(percent(b)??-1)-(percent(a)??-1));if(sort==='remaining')games.sort((a,b)=>(topPrize(b)?.left??-1)-(topPrize(a)?.left??-1));$('count').textContent=games.length+' games listed';if(!games.length){updateComparison();el('p','No games match your filters. Try another search or select All prices and All ratings.',root);return;}for(const g of games){const card=el('article','',root);const overview=el('div','',card);overview.className='game-overview';const stats=el('div','',overview);stats.className='game-stats';el('h2',g.name,stats);el('p','Game #'+g.n+' · '+money(g.cost)+' ticket',stats);el('p','Published overall odds: '+(Number.isFinite(g.odds)&&g.odds>0?'1 in '+g.odds:'Unavailable'),stats);const top=topPrize(g);if(top){el('p','Published top prize: '+money(top.amt),stats);el('p','Top prizes unclaimed: '+(Number.isFinite(top.left)?top.left.toLocaleString():'Unavailable'),stats);}const score=rating(g);const names=['Depleted — no top prizes listed','Very low availability','Low availability','Moderate availability','Good availability','High availability'];const line=el('p',score<0?'Top prize availability unavailable':'',stats);line.className='availability';line.dataset.rating=String(score);if(score>=0){const stars=el('span','',line);stars.className='availability-stars';stars.setAttribute('role','img');stars.setAttribute('aria-label',score+' out of 5 stars');for(let i=0;i<5;i++){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M12 2.8 14.8 8.5 21.1 9.4 16.6 13.8 17.7 20.1 12 17.1 6.3 20.1 7.4 13.8 2.9 9.4 9.2 8.5Z');shape.setAttribute('fill',i<score?'currentColor':'none');shape.setAttribute('stroke','currentColor');shape.setAttribute('stroke-width','1.5');shape.setAttribute('stroke-linejoin','round');svg.append(shape);stars.append(svg);}line.append(document.createTextNode(' · '+names[score]));}const pct=percent(g);if(pct!==null)el('p','Original top prizes remaining: '+pct.toFixed(1)+'% ('+topPrize(g).left+' of '+topPrize(g).total+')',stats);if(g.ended_shipping)el('p','Shipping ended: '+g.ended_shipping,stats);const art=el('figure','',overview);art.className='ticket-art';art.innerHTML='<svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="38" height="58" rx="4"/><path d="M10 14h28M10 49h28M14 23h20v18H14zM18 28l12 8M18 36l12-8"/></svg>';el('figcaption','Artwork unavailable',art);const choice=el('label','',card);choice.className='compare-choice';const check=el('input','',choice);check.type='checkbox';check.value=gameKey(g);check.checked=selected.has(check.value);check.disabled=!check.checked&&selected.size>=3;choice.append(document.createTextNode('Compare '+g.name));check.onchange=()=>{if(check.checked&&selected.size<3)selected.set(check.value,g);else selected.delete(check.value);updateComparison();};const d=el('details','',card);el('summary','View published prize counts',d);const t=el('table','',d),head=el('thead','',t),row=el('tr','',head);for(const name of ['Prize','Unclaimed','Printed'])el('th',name,row).scope='col';const body=el('tbody','',t);for(const p of Array.isArray(g.prizes)?g.prizes:[]){const r=el('tr','',body);el('td',p.amt===-1?'Free ticket':money(p.amt),r);el('td',Number.isFinite(p.left)?p.left.toLocaleString():'—',r);el('td',Number.isFinite(p.total)?p.total.toLocaleString() :'—',r);}}updateComparison();}
-async function load(){const code=$('state').value,id=++request,previousPrice=$('price').value;if(loadedState!==code){selected.clear();updateComparison();loadedState=code;}data=null;$('official').replaceChildren();const official=el('a','Visit '+states[code]+' lottery website',$('official'));official.href='https://'+officialLottery[code]+'/';official.target='_blank';official.rel='noopener noreferrer';$('games').replaceChildren();$('count').textContent='';$('source').replaceChildren();const a=el('a','Source: SmartScratcher '+states[code]+' data',$('source'));a.href='https://www.smartscratcherapp.com/data/games/'+code+'.json';$('price').replaceChildren(new Option('All prices',''));setSnapshotStatus('Loading '+states[code]+'…');try{const response=await fetch('/scratch-offs/data/'+code+'.json');if(!response.ok)throw Error('Unavailable');const next=await response.json();if(next.state!==code||!Array.isArray(next.games)||!next.updated)throw Error('Invalid data');if(id!==request)return;data=next;for(const key of selected.keys()){const fresh=next.games.find(g=>gameKey(g)===key);if(fresh)selected.set(key,fresh);else selected.delete(key);}updateComparison();const freshness=snapshotFreshness(next.updated);setSnapshotStatus(freshness.text,freshness.kind);for(const p of [...new Set(next.games.map(g=>g.cost).filter(Number.isFinite))].sort((a,b)=>a-b))$('price').add(new Option(money(p),String(p)));if([...$('price').options].some(o=>o.value===previousPrice))$('price').value=previousPrice;render();}catch(e){if(id===request){selected.clear();updateComparison();setSnapshotStatus('State data is temporarily unavailable. Try again or check the source and official lottery links above or below.','unknown');}}}
+function render(){const root=$('games');root.replaceChildren();if(!data)return;const q=$('query').value.trim().toLowerCase(),price=$('price').value;const games=data.games.filter(g=>String(g.name+' '+g.n).toLowerCase().includes(q)&&(!price||Number(price)===g.cost)&&(!$('rating').value||matchesRating(g,$('rating').value)));const sort=$('sort').value;if(sort==='price')games.sort((a,b)=>a.cost-b.cost);if(sort==='odds')games.sort((a,b)=>(a.odds>0?a.odds:Infinity)-(b.odds>0?b.odds:Infinity));if(sort==='top')games.sort((a,b)=>(topPrize(b)?.amt||0)-(topPrize(a)?.amt||0));if(sort==='rating')games.sort((a,b)=>rating(b)-rating(a));if(sort==='percent')games.sort((a,b)=>(percent(b)??-1)-(percent(a)??-1));if(sort==='remaining')games.sort((a,b)=>(topPrize(b)?.left??-1)-(topPrize(a)?.left??-1));$('count').textContent=games.length+' games listed';if(!games.length){updateComparison();el('p','No games match your filters. Try another search or select All prices and All ratings.',root);return;}for(const g of games){const card=el('article','',root);const overview=el('div','',card);overview.className='game-overview';const stats=el('div','',overview);stats.className='game-stats';el('h2',g.name,stats);el('p','Game #'+g.n+' · '+money(g.cost)+' ticket',stats);el('p','Published overall odds: '+(Number.isFinite(g.odds)&&g.odds>0?'1 in '+g.odds:'Unavailable'),stats);const top=topPrize(g);if(top){el('p','Published top prize: '+money(top.amt),stats);el('p','Top prizes unclaimed: '+(Number.isFinite(top.left)?top.left.toLocaleString():'Unavailable'),stats);}const score=rating(g);const names=['Depleted — no top prizes listed','Very low availability','Low availability','Moderate availability','Good availability','High availability'];const line=el('p',score<0?'Top prize availability unavailable':'',stats);line.className='availability';line.dataset.rating=String(score);if(score>=0){const stars=el('span','',line);stars.className='availability-stars';stars.setAttribute('role','img');stars.setAttribute('aria-label',score+' out of 5 stars');for(let i=0;i<5;i++){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M12 2.8 14.8 8.5 21.1 9.4 16.6 13.8 17.7 20.1 12 17.1 6.3 20.1 7.4 13.8 2.9 9.4 9.2 8.5Z');shape.setAttribute('fill',i<score?'currentColor':'none');shape.setAttribute('stroke','currentColor');shape.setAttribute('stroke-width','1.5');shape.setAttribute('stroke-linejoin','round');svg.append(shape);stars.append(svg);}line.append(document.createTextNode(' · '+names[score]));}const pct=percent(g);if(pct!==null)el('p','Original top prizes remaining: '+pct.toFixed(1)+'% ('+topPrize(g).left+' of '+topPrize(g).total+')',stats);if(g.ended_shipping)el('p','Shipping ended: '+g.ended_shipping,stats);const art=el('figure','',overview);art.className='ticket-art';art.innerHTML='<svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="38" height="58" rx="4"/><path d="M10 14h28M10 49h28M14 23h20v18H14zM18 28l12 8M18 36l12-8"/></svg>';el('figcaption','Artwork unavailable',art);addSmartLink(el('p','',card),data.state,g.n);const choice=el('label','',card);choice.className='compare-choice';const check=el('input','',choice);check.type='checkbox';check.value=gameKey(g);check.checked=selected.has(check.value);check.disabled=!check.checked&&selected.size>=3;choice.append(document.createTextNode('Compare '+g.name));check.onchange=()=>{if(check.checked&&selected.size<3)selected.set(check.value,g);else selected.delete(check.value);updateComparison();};const d=el('details','',card);el('summary','View published prize counts',d);const t=el('table','',d),head=el('thead','',t),row=el('tr','',head);for(const name of ['Prize','Unclaimed','Printed'])el('th',name,row).scope='col';const body=el('tbody','',t);for(const p of Array.isArray(g.prizes)?g.prizes:[]){const r=el('tr','',body);el('td',p.amt===-1?'Free ticket':money(p.amt),r);el('td',Number.isFinite(p.left)?p.left.toLocaleString():'—',r);el('td',Number.isFinite(p.total)?p.total.toLocaleString() :'—',r);}}updateComparison();}
+async function load(){const code=$('state').value,id=++request,previousPrice=$('price').value;if(loadedState!==code){selected.clear();updateComparison();loadedState=code;}data=null;$('official').replaceChildren();const official=el('a','Visit '+states[code]+' lottery website',$('official'));official.href='https://'+officialLottery[code]+'/';official.target='_blank';official.rel='noopener noreferrer';$('games').replaceChildren();$('count').textContent='';$('source').replaceChildren();const a=el('a','Source: SmartScratcher '+states[code]+' data',$('source'));a.href='https://www.smartscratcherapp.com/data/games/'+code+'.json';a.target='_blank';a.rel='noopener noreferrer';$('source').append(document.createTextNode(' · '));addSmartLink($('source'),code);$('price').replaceChildren(new Option('All prices',''));setSnapshotStatus('Loading '+states[code]+'…');try{const response=await fetch('/scratch-offs/data/'+code+'.json');if(!response.ok)throw Error('Unavailable');const next=await response.json();if(next.state!==code||!Array.isArray(next.games)||!next.updated)throw Error('Invalid data');if(id!==request)return;data=next;for(const key of selected.keys()){const fresh=next.games.find(g=>gameKey(g)===key);if(fresh)selected.set(key,fresh);else selected.delete(key);}updateComparison();const freshness=snapshotFreshness(next.updated);setSnapshotStatus(freshness.text,freshness.kind);for(const p of [...new Set(next.games.map(g=>g.cost).filter(Number.isFinite))].sort((a,b)=>a-b))$('price').add(new Option(money(p),String(p)));if([...$('price').options].some(o=>o.value===previousPrice))$('price').value=previousPrice;render();}catch(e){if(id===request){selected.clear();updateComparison();setSnapshotStatus('State data is temporarily unavailable. Try again or check the source and official lottery links above or below.','unknown');}}}
 $('load').onclick=load;$('state').onchange=load;$('query').oninput=render;$('price').onchange=render;$('sort').onchange=render;$('rating').onchange=render;load();
 </script><section id="olp-consent" class="olp-consent no-print" aria-label="Cookie preferences" hidden><h3>Your privacy choices</h3><p>We use optional Google Analytics to understand website traffic. You can accept or decline analytics cookies. The lottery tools work either way. <a href="/privacy-policy/">Privacy Policy</a></p><div class="olp-choices"><button type="button" id="olp-accept">Accept analytics</button><button type="button" id="olp-decline">Decline analytics</button></div></section>
 <script>
