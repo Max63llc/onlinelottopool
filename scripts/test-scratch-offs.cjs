@@ -7,7 +7,7 @@ const game=(left,total=20)=>({prizes:[{amt:5,left:100,total:200},{amt:100000,lef
 test('inline scripts parse',()=>{assert.ok(scripts.length>=3);for(const s of scripts)new vm.Script(s)});
 test('rating boundaries',()=>{for(const [n,score] of [[0,0],[1,1],[2,2],[3,3],[4,3],[5,4],[9,4],[10,5],[20,5]])assert.equal(ctx.rating(game(n)),score)});
 test('top prize percentage and missing data',()=>{assert.equal(ctx.percent(game(1)),5);assert.equal(ctx.percent(game(0)),0);assert.equal(ctx.percent(game(0,0)),null);assert.equal(ctx.rating({prizes:[]}),-1);assert.equal(ctx.topPrize(game(1)).amt,100000)});
-test('controls and event wiring',()=>{for(const id of ['state','query','price','sort','rating','games','official','source','load','olp-settings'])assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);assert.ok(html.includes("$('rating').onchange=render"));assert.ok(html.includes("filter_availability"));assert.ok(html.includes("matchesRating(g,$('rating').value)"));});
+test('controls and event wiring',()=>{for(const id of ['state','query','price','sort','rating','games','official','source','load','olp-settings'])assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,id);assert.ok(html.includes("$('rating').onchange=()=>{saveFilters();render();}"));assert.ok(html.includes("filter_availability"));assert.ok(html.includes("matchesRating(g,$('rating').value)"));});
 
 test('minimum rating filter',()=>{assert.equal(ctx.matchesRating(game(10),'2'),true);assert.equal(ctx.matchesRating(game(1),'2'),false);assert.equal(ctx.matchesRating(game(0),'0'),true);assert.equal(ctx.matchesRating(game(2),'0'),false);assert.equal(ctx.matchesRating({prizes:[]},'1'),false);});
 
@@ -56,4 +56,24 @@ test('verified provider links use game number and state fallback',()=>{
  const codes=Object.keys(vm.runInContext('smartStatePaths',ctx));assert.equal(codes.length,25);
  for(const code of codes)assert.match(ctx.smartScratcherLink(code).href,/^https:\/\/www\.smartscratcherapp\.com\/scratchers\/[a-z-]+\/$/);
  assert.ok(html.includes("addSmartLink(el('p','',card),data.state,g.n)"));
+});
+
+test('saved filter preferences validate input and exclude search text',()=>{
+ const states={fl:'Florida',tx:'Texas'};
+ const value=JSON.stringify({state:'tx',price:'10.00',rating:'2',sort:'remaining',query:'private search'});
+ let written;const storage={getItem:()=>value,setItem:(key,value)=>{assert.equal(key,'olp-scratch-filters-v1');written=JSON.parse(value);}};
+ const prefs=ctx.readScratchPreferences(storage,states);assert.equal(prefs.state,'tx');assert.equal(prefs.price,'10');assert.equal(prefs.rating,'2');assert.equal(prefs.sort,'remaining');assert.equal(prefs.query,undefined);
+ ctx.writeScratchPreferences(storage,{...prefs,query:'not saved'},states);assert.deepEqual(written,{state:'tx',price:'10',rating:'2',sort:'remaining'});
+ const invalid=ctx.normalizeScratchPreferences({state:'__proto__',price:'Infinity',rating:'7',sort:'bad'},states);assert.equal(invalid.state,'fl');assert.equal(invalid.price,'');assert.equal(invalid.rating,'');assert.equal(invalid.sort,'');
+ const broken={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};assert.equal(ctx.readScratchPreferences(broken,states).state,'fl');assert.doesNotThrow(()=>ctx.writeScratchPreferences(broken,prefs,states));
+ assert.equal(ctx.readScratchPreferences({getItem:()=>'{broken'},states).state,'fl');
+});
+test('filters are restored before load and reset without switching state',()=>{
+ const nodes=new Map();for(const id of ['state','query','price','rating','sort'])nodes.set(id,{value:''});
+ let saved,renderCount=0;const storage={getItem:()=>JSON.stringify({state:'tx',price:'20',rating:'3',sort:'top'}),setItem:(key,value)=>{saved=JSON.parse(value)}};
+ const sandbox=vm.createContext({$:id=>nodes.get(id),localStorage:storage,states:{fl:'Florida',tx:'Texas'},render:()=>renderCount++});
+ vm.runInContext(source,sandbox);vm.runInContext('let desiredPrice="";'+html.slice(html.indexOf('function saveFilters('),html.indexOf('async function load(')),sandbox);
+ vm.runInContext('restoreFilters()',sandbox);assert.equal(nodes.get('state').value,'tx');assert.equal(vm.runInContext('desiredPrice',sandbox),'20');assert.equal(nodes.get('rating').value,'3');assert.equal(nodes.get('sort').value,'top');
+ nodes.get('query').value='test';vm.runInContext('resetFilters()',sandbox);assert.equal(nodes.get('state').value,'tx');assert.equal(nodes.get('query').value,'');assert.deepEqual(saved,{state:'tx',price:'',rating:'',sort:''});assert.equal(renderCount,1);
+ assert.ok(html.includes('restoreFilters();load();'));assert.ok(html.includes("o.value===desiredPrice"));assert.ok(html.includes('id="reset-filters"'));
 });
