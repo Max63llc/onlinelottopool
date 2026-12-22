@@ -44,3 +44,16 @@ test('comparison wiring and attribution contracts',()=>{
 });
 
 test('snapshot freshness uses UTC calendar dates and validates dates',()=>{const now=Date.parse('2026-12-22T01:00:00Z');for(const date of ['2026-12-22','2026-12-21'])assert.equal(ctx.snapshotFreshness(date,now).kind,'recent');const stale=ctx.snapshotFreshness('2026-12-20',now);assert.equal(stale.kind,'stale');assert.match(stale.text,/2 days ago/);for(const date of ['2026-12-23','2026-02-30','bad','',null])assert.equal(ctx.snapshotFreshness(date,now).kind,'unknown');assert.equal(ctx.snapshotFreshness('2026-12-20',NaN).kind,'unknown');});
+
+test('verified provider links use game number and state fallback',()=>{
+ const first=ctx.smartScratcherLink('fl',1555),second=ctx.smartScratcherLink('fl','1627');
+ assert.equal(first.href,'https://www.smartscratcherapp.com/scratchers/florida/1555-500x-the-cash/');assert.equal(first.individual,true);
+ assert.equal(second.href,'https://www.smartscratcherapp.com/scratchers/florida/1627-500x-the-cash/');
+ assert.equal(ctx.smartScratcherLink('fl',99999).individual,false);
+ assert.equal(ctx.smartScratcherLink('fl',99999).href,'https://www.smartscratcherapp.com/scratchers/florida/');
+ assert.equal(ctx.smartScratcherLink('dc',1555).href,'https://www.smartscratcherapp.com/scratchers/washington-dc/');
+ assert.equal(ctx.smartScratcherLink('tx',1555).individual,false);assert.equal(ctx.smartScratcherLink('__proto__',1555),null);
+ const codes=Object.keys(vm.runInContext('smartStatePaths',ctx));assert.equal(codes.length,25);
+ for(const code of codes)assert.match(ctx.smartScratcherLink(code).href,/^https:\/\/www\.smartscratcherapp\.com\/scratchers\/[a-z-]+\/$/);
+ assert.ok(html.includes("addSmartLink(el('p','',card),data.state,g.n)"));
+});
