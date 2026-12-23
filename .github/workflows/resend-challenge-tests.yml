@@ -1,0 +1,45 @@
+name: Verification resend tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/resend-challenge-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/email-verification-draft.sql -f docs/backend/create-request-draft.sql -f docs/backend/request-challenge-draft.sql -f docs/backend/confirm-email-draft.sql -f docs/backend/resend-challenge-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid:=gen_random_uuid(); r uuid; h bytea:=decode(repeat('ab',32),'hex'); c bytea:=decode(repeat('cd',32),'hex'); n bytea:=decode(repeat('ef',32),'hex');
+          begin
+            insert into auth.users values(o);
+            insert into olp_private.pools(id,owner_id,name,game,drawing_date,deadline,contribution_cents) values(p,o,'Test','Powerball',current_date+1,now()+interval '1 hour',1000);
+            insert into olp_private.invitations(pool_id,token_hash,expires_at) values(p,h,now()+interval '1 hour');
+            r:=olp_private.request_with_challenge(h,'Alex','a@example.test',c);
+            if r is null then raise exception 'Fixture failed'; end if;
+            if olp_private.resend_challenge(h,'a@example.test',n) is not null then raise exception 'Cooldown ignored'; end if;
+            update olp_private.email_challenges set created_at=now()-interval '2 minutes' where request_id=r;
+            if olp_private.resend_challenge(h,'a@example.test',n) is distinct from r then raise exception 'Rotation failed'; end if;
+            if olp_private.confirm_email(c) then raise exception 'Old token accepted'; end if;
+            update olp_private.email_challenges set resend_count=3,created_at=now()-interval '2 minutes' where request_id=r;
+            if olp_private.resend_challenge(h,'a@example.test',c) is not null then raise exception 'Resend cap ignored'; end if;
+            if not olp_private.confirm_email(n) then raise exception 'New token rejected'; end if;
+          end $$;
+          SQL
