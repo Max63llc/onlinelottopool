@@ -12,6 +12,8 @@ begin
  perform 1 from olp_private.invitations where pool_id=v_pool and token_hash=p_hash and revoked_at is null and expires_at>clock_timestamp() for update;
  if not found then return null; end if;
  if not exists(select 1 from olp_private.pools where id=v_pool and deadline>clock_timestamp()) then return null; end if;
+ -- Bound outstanding requests under the existing pool lock; separate from approved member limit.
+ if (select count(*) from olp_private.requests where pool_id=v_pool and status='pending')>=50 then return null; end if;
  insert into olp_private.requests(pool_id,name,email) values(v_pool,trim(p_name),lower(trim(p_email)))
  on conflict(pool_id,email) do nothing returning id into v_id;
  return v_id;
