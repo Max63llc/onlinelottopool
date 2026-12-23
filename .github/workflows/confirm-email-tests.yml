@@ -54,3 +54,4 @@ jobs:
             if has_function_privilege('anon','olp_private.confirm_email(bytea)','EXECUTE') then raise exception 'Public execution'; end if;
           end $$;
           SQL
+      - run: python3 docs/backend/test-confirmation-concurrency.py
