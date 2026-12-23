@@ -1,0 +1,55 @@
+name: Email verification storage tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/email-verification-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql
+          psql -v ON_ERROR_STOP=1 -f docs/backend/email-verification-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare owner uuid:=gen_random_uuid(); pool uuid:=gen_random_uuid(); req uuid:=gen_random_uuid();
+          begin
+            insert into auth.users values(owner);
+            insert into olp_private.pools(id,owner_id,name,game,drawing_date,deadline,contribution_cents) values(pool,owner,'Test','Powerball',current_date+1,now()+interval '1 day',1000);
+            insert into olp_private.requests(id,pool_id,name,email) values(req,pool,'Test','test@example.test');
+            insert into olp_private.email_challenges(request_id,token_hash,expires_at) values(req,decode(repeat('ab',32),'hex'),now()+interval '15 minutes');
+            insert into olp_private.notification_outbox(request_id,event) values(req,'request_verified');
+            begin
+              insert into olp_private.notification_outbox(request_id,event) values(req,'request_verified');
+              raise exception 'Duplicate notification accepted';
+            exception when unique_violation then null; end;
+            begin
+              update olp_private.email_challenges set token_hash=decode('ab','hex');
+              raise exception 'Invalid hash accepted';
+            exception when check_violation then null; end;
+            if has_table_privilege('anon','olp_private.email_challenges','SELECT') or has_table_privilege('authenticated','olp_private.notification_outbox','SELECT') then raise exception 'Unexpected access'; end if;
+            delete from auth.users where id=owner;
+            if exists(select 1 from olp_private.email_challenges where request_id=req) or exists(select 1 from olp_private.notification_outbox where request_id=req) then raise exception 'Cascade failed'; end if;
+          end $$;
+          SQL
