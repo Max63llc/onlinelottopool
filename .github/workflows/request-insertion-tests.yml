@@ -36,6 +36,12 @@ jobs:
             if r is null then raise exception 'Valid request rejected'; end if;
             if not exists(select 1 from olp_private.requests where id=r and email='a@example.test' and status='pending' and not paid and verified_at is null) then raise exception 'Invalid initial state'; end if;
             if olp_private.create_request(h,'Alex','a@example.test') is not null then raise exception 'Duplicate accepted'; end if;
+            for i in 1..49 loop
+              if olp_private.create_request(h,'Test','test'||i||'@example.test') is null then raise exception 'Premature queue limit'; end if;
+            end loop;
+            if olp_private.create_request(h,'Overflow','overflow@example.test') is not null then raise exception 'Queue limit exceeded'; end if;
+            update olp_private.requests set status='declined' where id=r;
+            if olp_private.create_request(h,'Replacement','replacement@example.test') is null then raise exception 'Queue slot not released'; end if;
             update olp_private.invitations set revoked_at=now() where pool_id=p;
             if olp_private.create_request(h,'Other','b@example.test') is not null then raise exception 'Revoked invitation accepted'; end if;
             if has_function_privilege('anon','olp_private.create_request(bytea,text,text)','EXECUTE') then raise exception 'Public access'; end if;
