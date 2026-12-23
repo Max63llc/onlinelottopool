@@ -1,0 +1,45 @@
+name: Request challenge transaction tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/request-challenge-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/email-verification-draft.sql -f docs/backend/create-request-draft.sql -f docs/backend/request-challenge-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid:=gen_random_uuid(); r uuid; h bytea:=decode(repeat('ab',32),'hex'); c bytea:=decode(repeat('cd',32),'hex');
+          begin
+            insert into auth.users values(o);
+            insert into olp_private.pools(id,owner_id,name,game,drawing_date,deadline,contribution_cents) values(p,o,'Test','Powerball',current_date+1,now()+interval '5 minutes',1000);
+            insert into olp_private.invitations(pool_id,token_hash,expires_at) values(p,h,now()+interval '5 minutes');
+            r:=olp_private.request_with_challenge(h,'Alex','a@example.test',c);
+            if r is null or not exists(select 1 from olp_private.email_challenges where request_id=r and token_hash=c and expires_at<=now()+interval '5 minutes') then raise exception 'Challenge missing or expiry invalid'; end if;
+            begin
+              perform olp_private.request_with_challenge(h,'Other','b@example.test',c);
+              raise exception 'Duplicate challenge accepted';
+            exception when unique_violation then null; end;
+            if exists(select 1 from olp_private.requests where email='b@example.test') then raise exception 'Orphan request'; end if;
+            if olp_private.request_with_challenge(h,'Other','c@example.test',h) is not null then raise exception 'Reused invitation hash'; end if;
+            if has_function_privilege('anon','olp_private.request_with_challenge(bytea,text,text,bytea)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
