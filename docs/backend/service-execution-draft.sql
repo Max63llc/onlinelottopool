@@ -53,4 +53,5 @@ alter function olp_private.resend_with_pool_name(bytea,text,bytea) security defi
 alter function olp_private.resend_with_pool_name(bytea,text,bytea) set search_path=pg_catalog,olp_private,pg_temp;
 revoke all on function olp_private.resend_with_pool_name(bytea,text,bytea) from public,anon,authenticated;
 grant execute on function olp_private.resend_with_pool_name(bytea,text,bytea) to olp_membership_service;
+grant execute on function olp_private.invitation_lookup(bytea) to olp_membership_service;
 commit;
