@@ -1,0 +1,44 @@
+name: Organizer pool editing tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/edit-pool-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/edit-pool-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid;
+          begin
+            insert into auth.users values(o);
+            p:=olp_private.create_pool(o,'Test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            insert into olp_private.requests(pool_id,name,email,status,verified_at) values(p,'A','a@example.test','approved',now()),(p,'B','b@example.test','approved',now());
+            if olp_private.edit_pool(o,p,'Test',1) then raise exception 'Existing membership exceeded'; end if;
+            if olp_private.edit_pool(o,p,'Test',26) then raise exception 'Free cap exceeded'; end if;
+            if olp_private.edit_pool(gen_random_uuid(),p,'Other',2) then raise exception 'Wrong owner'; end if;
+            if not olp_private.edit_pool(o,p,'Updated',2) then raise exception 'Edit failed'; end if;
+            if not exists(select 1 from olp_private.pools where id=p and name='Updated' and participant_limit=2 and contribution_cents=1000) then raise exception 'Unexpected values'; end if;
+            update olp_private.pools set closed_at=now() where id=p;
+            if olp_private.edit_pool(o,p,'Other',3) then raise exception 'Closed pool edited'; end if;
+            if has_function_privilege('anon','olp_private.edit_pool(uuid,uuid,text,integer)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
