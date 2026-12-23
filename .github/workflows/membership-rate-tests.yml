@@ -1,0 +1,40 @@
+name: Membership rate limit tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/membership-rate-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/rate-limit-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare h bytea:=decode(repeat('ab',32),'hex');
+          begin
+            for i in 1..5 loop
+              if not olp_private.take_rate_slot('join_email',h) then raise exception 'Premature limit'; end if;
+            end loop;
+            if olp_private.take_rate_slot('join_email',h) then raise exception 'Limit exceeded'; end if;
+            if not olp_private.take_rate_slot('resend_email',h) then raise exception 'Scope collision'; end if;
+            if olp_private.take_rate_slot('unknown',h) then raise exception 'Unknown scope'; end if;
+            if has_function_privilege('anon','olp_private.take_rate_slot(text,bytea)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
