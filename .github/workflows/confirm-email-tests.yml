@@ -38,6 +38,19 @@ jobs:
             if olp_private.confirm_email(h) then raise exception 'Replay accepted'; end if;
             if not exists(select 1 from olp_private.requests where id=r and verified_at is not null) then raise exception 'Not verified'; end if;
             if (select count(*) from olp_private.notification_outbox where request_id=r)<>1 then raise exception 'Outbox failure'; end if;
+            update olp_private.requests set verified_at=null where id=r;
+            update olp_private.email_challenges set consumed_at=null,created_at=now()-interval '2 hours',expires_at=now()-interval '1 hour' where request_id=r;
+            if olp_private.confirm_email(h) then raise exception 'Expired token accepted'; end if;
+            update olp_private.email_challenges set expires_at=now()+interval '15 minutes' where request_id=r;
+            update olp_private.pools set closed_at=now() where id=p;
+            if olp_private.confirm_email(h) then raise exception 'Closed pool accepted'; end if;
+            update olp_private.pools set closed_at=null,deadline=now()-interval '1 minute' where id=p;
+            if olp_private.confirm_email(h) then raise exception 'Past deadline accepted'; end if;
+            update olp_private.pools set deadline=now()+interval '1 day' where id=p;
+            delete from olp_private.notification_outbox where request_id=r;
+            insert into olp_private.preferences(owner_id,notify_requests) values(o,false);
+            if not olp_private.confirm_email(h) then raise exception 'Opt-out verification failed'; end if;
+            if exists(select 1 from olp_private.notification_outbox where request_id=r) then raise exception 'Opt-out ignored'; end if;
             if has_function_privilege('anon','olp_private.confirm_email(bytea)','EXECUTE') then raise exception 'Public execution'; end if;
           end $$;
           SQL
