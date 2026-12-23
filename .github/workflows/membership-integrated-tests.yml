@@ -33,7 +33,9 @@ jobs:
             p:=olp_private.create_pool(o,'Integration','Powerball',current_date+2,now()+interval '1 hour',1000,25);
             i:=olp_private.rotate_invitation(o,p,h,24);
             if i is null then raise exception 'Invitation failed'; end if;
-            r:=olp_private.request_with_challenge(h,'Alex','alex@example.test',c);
+            d:=olp_private.join_with_pool_name(h,'Alex','alex@example.test',c);
+            if d is distinct from '{"poolName":"Integration"}'::jsonb then raise exception 'Join projection failed'; end if;
+            select id into r from olp_private.requests where pool_id=p and email='alex@example.test';
             if r is null then raise exception 'Request failed'; end if;
             if not olp_private.confirm_email(c) then raise exception 'Confirmation failed'; end if;
             if not olp_private.decide_request(o,p,r,true) then raise exception 'Approval failed'; end if;
