@@ -13,6 +13,9 @@ function databaseAdapter(query){
  setPayment:(...a)=>scalar('select olp_private.set_payment($1,$2,$3,$4) as value',a),
  rotateInvitation:(...a)=>scalar('select olp_private.rotate_invitation($1,$2,$3,$4) as value',a),
  revokeInvitation:(...a)=>scalar('select olp_private.revoke_invitation($1,$2,$3) as value',a),
+ // Single statement: function mutation and pool-name projection use a volatile wrapper.
+ createRequest:(...a)=>scalar('select olp_private.join_with_pool_name($1,$2,$3,$4) as value',a),
+ resendChallenge:(...a)=>scalar('select olp_private.resend_with_pool_name($1,$2,$3) as value',a),
  confirmEmail:(h)=>scalar('select olp_private.confirm_email($1) as value',[h]),
  takeSlot:(s,h)=>scalar('select olp_private.take_rate_slot($1,$2) as value',[s,h])
  };

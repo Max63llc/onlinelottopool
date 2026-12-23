@@ -16,3 +16,4 @@
 \ir dashboard-data-draft.sql
 \ir decide-request-draft.sql
 \ir list-pools-draft.sql
+\ir public-request-adapter-draft.sql
