@@ -1,0 +1,65 @@
+name: Membership database tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/membership-db-tests.yml'
+  workflow_dispatch:
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap isolated auth fixtures
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon;
+          create role authenticated;
+          create schema auth;
+          create table auth.users(id uuid primary key);
+          insert into auth.users values ('00000000-0000-0000-0000-000000000001');
+          SQL
+      - name: Apply draft and test constraints
+        run: |
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          insert into olp_private.pools(id,owner_id,name,game,drawing_date,deadline,contribution_cents)
+          values ('00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000001','Test','Powerball',current_date+1,now()+interval '1 day',1000);
+          do $$
+          begin
+            if has_schema_privilege('anon','olp_private','USAGE') or has_schema_privilege('authenticated','olp_private','USAGE') then raise exception 'Unexpected schema access'; end if;
+            if (select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='olp_private' and c.relkind='r' and c.relrowsecurity) <> 4 then raise exception 'Missing RLS'; end if;
+            begin
+              insert into olp_private.pools(owner_id,name,game,drawing_date,deadline,contribution_cents)
+              values ('00000000-0000-0000-0000-000000000001','Duplicate','Powerball',current_date+1,now()+interval '1 day',1000);
+              raise exception 'Duplicate active pool accepted';
+            exception when unique_violation then null; end;
+            begin
+              insert into olp_private.requests(pool_id,name,email,status)
+              values ('00000000-0000-0000-0000-000000000002','Test','test@example.com','approved');
+              raise exception 'Unverified approval accepted';
+            exception when check_violation then null; end;
+            begin
+              update olp_private.pools set participant_limit=26;
+              raise exception 'Invalid participant cap accepted';
+            exception when check_violation then null; end;
+          end $$;
+          SQL
