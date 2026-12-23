@@ -1,0 +1,43 @@
+name: Membership request insertion tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/request-insertion-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-request-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid:=gen_random_uuid(); r uuid; h bytea:=decode(repeat('ab',32),'hex');
+          begin
+            insert into auth.users values(o);
+            insert into olp_private.pools(id,owner_id,name,game,drawing_date,deadline,contribution_cents) values(p,o,'Test','Powerball',current_date+1,now()+interval '1 day',1000);
+            insert into olp_private.invitations(pool_id,token_hash,expires_at) values(p,h,now()+interval '1 hour');
+            r:=olp_private.create_request(h,' Alex ','A@EXAMPLE.TEST');
+            if r is null then raise exception 'Valid request rejected'; end if;
+            if not exists(select 1 from olp_private.requests where id=r and email='a@example.test' and status='pending' and not paid and verified_at is null) then raise exception 'Invalid initial state'; end if;
+            if olp_private.create_request(h,'Alex','a@example.test') is not null then raise exception 'Duplicate accepted'; end if;
+            update olp_private.invitations set revoked_at=now() where pool_id=p;
+            if olp_private.create_request(h,'Other','b@example.test') is not null then raise exception 'Revoked invitation accepted'; end if;
+            if has_function_privilege('anon','olp_private.create_request(bytea,text,text)','EXECUTE') then raise exception 'Public access'; end if;
+          end $$;
+          SQL
