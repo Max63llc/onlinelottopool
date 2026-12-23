@@ -1,0 +1,41 @@
+name: Organizer dashboard data tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/dashboard-data-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/dashboard-data-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid; d jsonb;
+          begin
+            insert into auth.users values(o);
+            p:=olp_private.create_pool(o,'Test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            insert into olp_private.requests(pool_id,name,email,status,verified_at,paid) values(p,'A','a@example.test','approved',now(),true),(p,'B','b@example.test','approved',now(),false),(p,'C','c@example.test','pending',now(),false),(p,'D','d@example.test','pending',null,false);
+            d:=olp_private.dashboard_data(o,p);
+            if d is null or jsonb_array_length(d->'participants')<>3 or d::text like '%d@example.test%' then raise exception 'Participant projection failed'; end if;
+            if d->'summary'<> '{"approved":2,"pending":1,"paid":1,"expected_cents":2000,"collected_cents":1000,"outstanding_cents":1000}'::jsonb then raise exception 'Totals incorrect'; end if;
+            if olp_private.dashboard_data(gen_random_uuid(),p) is not null then raise exception 'Wrong owner exposed'; end if;
+            if has_function_privilege('anon','olp_private.dashboard_data(uuid,uuid)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
