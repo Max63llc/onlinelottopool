@@ -1,0 +1,35 @@
+name: Membership service role tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/membership-role-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/install-test-schema.sql -f docs/backend/service-role-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          begin
+            if exists(select 1 from pg_roles where rolname='olp_membership_service' and (rolsuper or rolbypassrls or rolcanlogin or rolcreaterole or rolcreatedb)) then raise exception 'Excess privileges'; end if;
+            if has_table_privilege('olp_membership_service','olp_private.requests','SELECT') then raise exception 'Direct participant access'; end if;
+            if has_function_privilege('olp_membership_service','olp_private.dashboard_data(uuid,uuid)','EXECUTE') then raise exception 'Premature execution access'; end if;
+          end $$;
+          SQL
