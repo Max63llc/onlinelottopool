@@ -1,0 +1,46 @@
+name: Organizer invitation rotation tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/rotate-invitation-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/rotate-invitation-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid; a uuid; b uuid; h bytea:=decode(repeat('ab',32),'hex'); n bytea:=decode(repeat('cd',32),'hex');
+          begin
+            insert into auth.users values(o);
+            p:=olp_private.create_pool(o,'Test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            a:=olp_private.rotate_invitation(o,p,h,24);
+            if a is null then raise exception 'Creation failed'; end if;
+            if olp_private.rotate_invitation(gen_random_uuid(),p,n,24) is not null then raise exception 'Wrong owner'; end if;
+            b:=olp_private.rotate_invitation(o,p,n,72);
+            if b is null or not exists(select 1 from olp_private.invitations where id=a and revoked_at is not null) then raise exception 'Rotation failed'; end if;
+            begin
+              perform olp_private.rotate_invitation(o,p,h,24);
+              raise exception 'Duplicate hash accepted';
+            exception when unique_violation then null; end;
+            if not exists(select 1 from olp_private.invitations where id=b and revoked_at is null and expires_at<=now()+interval '1 hour') then raise exception 'Rollback or expiry failed'; end if;
+            if has_function_privilege('anon','olp_private.rotate_invitation(uuid,uuid,bytea,integer)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
