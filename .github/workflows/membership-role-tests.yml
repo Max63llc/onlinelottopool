@@ -33,3 +33,19 @@ jobs:
             if has_function_privilege('olp_membership_service','olp_private.dashboard_data(uuid,uuid)','EXECUTE') then raise exception 'Premature execution access'; end if;
           end $$;
           SQL
+      - run: |
+          psql -v ON_ERROR_STOP=1 -f docs/backend/service-execution-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          insert into auth.users values('12345678-1234-4321-8123-123456789abc');
+          set role olp_membership_service;
+          do $$
+          declare p uuid;
+          begin
+            p:=olp_private.create_pool('12345678-1234-4321-8123-123456789abc','Role test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            if p is null then raise exception 'Allowed function failed'; end if;
+            if olp_private.dashboard_data('22345678-1234-4321-8123-123456789abc',p) is not null then raise exception 'Owner isolation failed'; end if;
+            if has_table_privilege(current_user,'olp_private.requests','SELECT') then raise exception 'Direct access'; end if;
+            if has_function_privilege('anon','olp_private.dashboard_data(uuid,uuid)','EXECUTE') or has_function_privilege('authenticated','olp_private.dashboard_data(uuid,uuid)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          reset role;
+          SQL
