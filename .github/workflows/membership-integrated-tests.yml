@@ -33,6 +33,8 @@ jobs:
             p:=olp_private.create_pool(o,'Integration','Powerball',current_date+2,now()+interval '1 hour',1000,25);
             i:=olp_private.rotate_invitation(o,p,h,24);
             if i is null then raise exception 'Invitation failed'; end if;
+            d:=olp_private.invitation_lookup(h);
+            if d is null or d->>'name' is distinct from 'Integration' or (select count(*) from jsonb_object_keys(d))<>5 then raise exception 'Public lookup failed'; end if;
             d:=olp_private.join_with_pool_name(h,'Alex','alex@example.test',c);
             if d is distinct from '{"poolName":"Integration"}'::jsonb then raise exception 'Join projection failed'; end if;
             select id into r from olp_private.requests where pool_id=p and email='alex@example.test';
@@ -48,6 +50,7 @@ jobs:
             d:=olp_private.dashboard_data(o,p);
             if d is null or (d->'summary'->>'collected_cents')::integer is distinct from 1000 then raise exception 'Dashboard total incorrect'; end if;
             if not olp_private.close_pool(o,p) then raise exception 'Closure failed'; end if;
+            if olp_private.invitation_lookup(h) is not null then raise exception 'Closed invitation exposed'; end if;
             if olp_private.request_with_challenge(h,'Other','other@example.test',decode(repeat('ef',32),'hex')) is not null then raise exception 'Closed pool accepted request'; end if;
           end $$;
           SQL
