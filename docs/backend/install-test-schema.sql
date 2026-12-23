@@ -17,3 +17,4 @@
 \ir decide-request-draft.sql
 \ir list-pools-draft.sql
 \ir public-request-adapter-draft.sql
+\ir invitation-lookup-draft.sql
