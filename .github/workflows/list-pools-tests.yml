@@ -1,0 +1,44 @@
+name: Organizer pool listing tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/list-pools-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/list-pools-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); other uuid:=gen_random_uuid(); p uuid; d jsonb; next_page jsonb;
+          begin
+            insert into auth.users values(o),(other);
+            p:=olp_private.create_pool(o,'Old','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            update olp_private.pools set closed_at=now(),created_at=now()-interval '1 day' where id=p;
+            perform olp_private.create_pool(o,'New','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            perform olp_private.create_pool(other,'Private','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            d:=olp_private.list_pools(o,null,null,1);
+            if jsonb_array_length(d)<>1 or d->0->>'name'<>'New' then raise exception 'First page incorrect'; end if;
+            next_page:=olp_private.list_pools(o,(d->0->>'created_at')::timestamptz,(d->0->>'id')::uuid,20);
+            if jsonb_array_length(next_page)<>1 or next_page->0->>'name'<>'Old' then raise exception 'Second page or isolation incorrect'; end if;
+            if olp_private.list_pools(gen_random_uuid(),null,null,20)<>'[]'::jsonb then raise exception 'Unauthorized data'; end if;
+            if has_function_privilege('anon','olp_private.list_pools(uuid,timestamptz,uuid,integer)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
