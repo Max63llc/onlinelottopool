@@ -1,0 +1,41 @@
+name: Membership approval tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/membership-approval-tests.yml'
+  workflow_dispatch:
+jobs:
+  approval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load schema draft from dependency if not yet merged
+        run: |
+          if [ ! -f docs/backend/membership-schema-draft.sql ]; then
+            git fetch origin db9d92040d69e1cb99ffddd77da32385e119efc4
+            git show db9d92040d69e1cb99ffddd77da32385e119efc4:docs/backend/membership-schema-draft.sql > docs/backend/membership-schema-draft.sql
+          fi
+      - name: Bootstrap and run tests
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql
+          python3 docs/backend/test-approval.py
