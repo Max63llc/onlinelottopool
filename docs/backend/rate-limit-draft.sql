@@ -1,7 +1,7 @@
 -- Review only. Server derives HMAC keys from trusted IP or normalized email.
 begin;
 create table olp_private.rate_windows (
- scope text not null check(scope in ('join_ip','join_email','resend_ip','resend_email','confirm_ip')),
+ scope text not null check(scope in ('join_ip','join_email','resend_ip','resend_email','confirm_ip','lookup_ip')),
  subject_hash bytea not null check(octet_length(subject_hash)=32),
  window_start timestamptz not null,
  hits integer not null check(hits between 1 and 60),
@@ -13,7 +13,7 @@ create function olp_private.take_rate_slot(p_scope text,p_hash bytea) returns bo
 language plpgsql security invoker set search_path=pg_catalog,olp_private as $$
 declare v_limit integer; v_window timestamptz;
 begin
- v_limit:=case p_scope when 'join_ip' then 20 when 'join_email' then 5 when 'resend_ip' then 20 when 'resend_email' then 5 when 'confirm_ip' then 60 else null end;
+ v_limit:=case p_scope when 'join_ip' then 20 when 'join_email' then 5 when 'resend_ip' then 20 when 'resend_email' then 5 when 'lookup_ip' then 60 when 'confirm_ip' then 60 else null end;
  if v_limit is null or p_hash is null or octet_length(p_hash)<>32 then return false; end if;
  v_window:=date_trunc('hour',clock_timestamp(),'UTC');
  insert into olp_private.rate_windows(scope,subject_hash,window_start,hits) values(p_scope,p_hash,v_window,1)
