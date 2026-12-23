@@ -12,3 +12,6 @@ README.md
 .dev.vars*
 create-pool/
 join.html
+docs/backend/
+docs/prototypes/
+docs/online-membership.md

@@ -1,0 +1,5 @@
+/docs/backend /404.html 404!
+/docs/backend/* /404.html 404!
+/docs/prototypes /404.html 404!
+/docs/prototypes/* /404.html 404!
+/docs/online-membership.md /404.html 404!
