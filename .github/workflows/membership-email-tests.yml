@@ -1,0 +1,15 @@
+name: Membership email template tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/membership-email*'
+      - '.github/workflows/membership-email-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/backend/membership-email.test.cjs
