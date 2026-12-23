@@ -1,0 +1,44 @@
+name: Organizer invitation revocation tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/revoke-invitation-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 10s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/rotate-invitation-draft.sql -f docs/backend/create-request-draft.sql -f docs/backend/revoke-invitation-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid; i uuid; r uuid; h bytea:=decode(repeat('ab',32),'hex');
+          begin
+            insert into auth.users values(o);
+            p:=olp_private.create_pool(o,'Test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            i:=olp_private.rotate_invitation(o,p,h,24);
+            r:=olp_private.create_request(h,'Alex','a@example.test');
+            if r is null then raise exception 'Fixture failed'; end if;
+            if olp_private.revoke_invitation(gen_random_uuid(),p,i) then raise exception 'Wrong owner'; end if;
+            if not olp_private.revoke_invitation(o,p,i) then raise exception 'Revocation failed'; end if;
+            if olp_private.create_request(h,'Other','b@example.test') is not null then raise exception 'Revoked link accepted'; end if;
+            if not exists(select 1 from olp_private.requests where id=r) then raise exception 'Existing request lost'; end if;
+            if olp_private.revoke_invitation(o,p,i) then raise exception 'Repeated revocation accepted'; end if;
+            if has_function_privilege('anon','olp_private.revoke_invitation(uuid,uuid,uuid)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
