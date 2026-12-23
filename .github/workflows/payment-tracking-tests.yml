@@ -1,0 +1,44 @@
+name: Organizer payment tracking tests
+on:
+  pull_request:
+    paths:
+      - 'docs/backend/**'
+      - '.github/workflows/payment-tracking-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: membership_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: test-only
+      PGDATABASE: membership_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/backend/membership-schema-draft.sql -f docs/backend/create-pool-draft.sql -f docs/backend/set-payment-draft.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare o uuid:=gen_random_uuid(); p uuid; r uuid;
+          begin
+            insert into auth.users values(o);
+            p:=olp_private.create_pool(o,'Test','Powerball',current_date+2,now()+interval '1 hour',1000,25);
+            insert into olp_private.requests(pool_id,name,email) values(p,'Alex','a@example.test') returning id into r;
+            if olp_private.set_payment(o,p,r,true) then raise exception 'Pending request accepted'; end if;
+            update olp_private.requests set verified_at=now(),status='approved' where id=r;
+            if olp_private.set_payment(gen_random_uuid(),p,r,true) then raise exception 'Wrong owner accepted'; end if;
+            if not olp_private.set_payment(o,p,r,true) or not exists(select 1 from olp_private.requests where id=r and paid) then raise exception 'Payment update failed'; end if;
+            if not olp_private.set_payment(o,p,r,false) or exists(select 1 from olp_private.requests where id=r and paid) then raise exception 'Payment reversal failed'; end if;
+            update olp_private.pools set closed_at=now() where id=p;
+            if olp_private.set_payment(o,p,r,true) then raise exception 'Closed pool changed'; end if;
+            if has_function_privilege('anon','olp_private.set_payment(uuid,uuid,uuid,boolean)','EXECUTE') then raise exception 'Public execution'; end if;
+          end $$;
+          SQL
